@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Analysis Results - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+          <style>
+/* Dark theme for Material Analysis Results */
+body.material-analysis-page {
+    background: linear-gradient(135deg, #080d1c, #111827, #17132f) !important;
+    color: #f8fafc !important;
+    min-height: 100vh;
+}
+
+/* Main page text */
+.material-analysis-page p {
+    color: #cbd5e1;
+}
+
+/* Success message */
+.material-analysis-page .success-box {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(52, 211, 153, 0.4) !important;
+    color: #ffffff !important;
+}
+
+.material-analysis-page .success-box p {
+    color: #d1fae5 !important;
+}
+
+/* Topic and extracted text sections */
+.material-analysis-page .text-preview-card {
+    background: #171f35 !important;
+    border: 1px solid #303c59 !important;
+    color: #ffffff !important;
+}
+
+.material-analysis-page .topic-card {
+    background: #202b45 !important;
+    border: 1px solid #394765 !important;
+    color: #ffffff !important;
+}
+
+.material-analysis-page .topic-card h3,
+.material-analysis-page .topic-content h3,
+.material-analysis-page .preview-header h2 {
+    color: #ffffff !important;
+}
+
+.material-analysis-page .topic-content span,
+.material-analysis-page .preview-header p {
+    color: #cbd5e1 !important;
+}
+
+/* Extracted text */
+.material-analysis-page .extracted-text {
+    background: #101a2e !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155;
+}
+
+/* Question details */
+.material-analysis-page .question-item {
+    color: #ffffff !important;
+    border-color: #394765 !important;
+}
+
+.material-analysis-page .question-item p {
+    color: #e2e8f0 !important;
+}
+
+/* Empty state */
+.material-analysis-page .no-topics {
+    background: #202b45 !important;
+    color: #ffffff !important;
+}
+</style>
+</head>
+
+<body class="material-analysis-page">
+
+    <!-- BACKGROUND DECORATIONS -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-wave"></div>
+
+    <!-- NAVBAR -->
+    <nav class="result-navbar">
+        <a href="/dashboard" class="result-logo">
+            🎓 Prep<span>Nexa</span>
+        </a>
+
+        <a href="/dashboard" class="dashboard-link">
+            <span>⌂</span> Dashboard
+        </a>
+    </nav>
+
+    <main class="result-container">
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success-box">
+            <div class="success-icon">✓</div>
+
+            <div>
+                <h3>Upload Successful!</h3>
+                <p>
+                    Your study material
+                    <strong>{{ file_name }}</strong>
+                    has been uploaded and processed successfully.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- HERO SECTION -->
+        <section class="result-hero">
+
+            <!-- LEFT ILLUSTRATION -->
+            <div class="hero-art hero-art-left">
+                <div class="art-lightbulb">💡</div>
+                <div class="art-books">📚</div>
+                <div class="art-sparkle">✦</div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    ✨ ANALYSIS COMPLETE
+                </div>
+
+                <h1>
+                    Material Analysis
+                    <span>Results</span>
+                </h1>
+
+                <p>
+                    Here's what we found in your study material.
+                    Explore the important topics extracted from your document.
+                </p>
+            </div>
+
+            <!-- RIGHT ILLUSTRATION -->
+            <div class="hero-art hero-art-right">
+                <div class="art-document">📄</div>
+                <div class="art-search">🔍</div>
+                <div class="art-sparkle">✦</div>
+            </div>
+
+        </section>
+
+
+        <!-- MATERIAL INFORMATION -->
+        <section class="material-info-grid">
+
+            <div class="material-info-card">
+                <div class="material-info-icon">📄</div>
+
+                <div>
+                    <p>Total Pages</p>
+                    <h2>{{ page_count }}</h2>
+                </div>
+            </div>
+
+
+            <div class="material-info-card">
+                <div class="material-info-icon">🎓</div>
+
+                <div>
+                    <p>Subject</p>
+                    <h2>{{ subject or material_type }}</h2>
+                </div>
+            </div>
+
+
+            <div class="material-info-card">
+                <div class="material-info-icon">✓</div>
+
+                <div>
+                    <p>Analysis Status</p>
+                    <h2 class="status-text">Successfully</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        
+<!-- DETECTED TOPICS -->
+<section class="text-preview-card topics-section">
+
+    <div class="preview-header">
+        <div>
+            <h2>
+                <span class="heading-star">✦</span>
+                Detected Topics
+            </h2>
+
+            <p>
+                Important topics and related questions identified from your material
+            </p>
+        </div>
+
+        <div class="topics-label">
+            🎯 Key Topics from Your Material
+        </div>
+    </div>
+
+    <div class="topic-list">
+
+        {% if material_type|lower == "question paper" %}
+
+            {% if question_groups %}
+
+                {% for group in question_groups %}
+
+                <details class="topic-card question-topic-card">
+
+                    <summary>
+                        <div class="topic-number">
+                            {{ "%02d"|format(loop.index) }}
+                        </div>
+
+                        <div class="topic-content">
+                            <h3>{{ group.title }}</h3>
+                            <span>
+                                {{ group.total_questions }} Questions
+                                | {{ group.total_marks }} Marks
+                            </span>
+                        </div>
+
+                        <div class="topic-arrow">
+                            ⌄
+                        </div>
+                    </summary>
+
+                    <div class="topic-questions">
+
+                        {% for question in group.questions %}
+
+                        <div class="question-item">
+
+                            <div class="question-details">
+                                <strong>
+                                    Q{{ question.number }}
+                                </strong>
+
+                                <p>
+                                    {{ question.question }}
+                                </p>
+                            </div>
+
+                            <span class="question-marks">
+                                {{ question.marks }} Marks
+                            </span>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </details>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-topics">
+                    <span>📚</span>
+                    <h3>No questions detected</h3>
+                    <p>
+                        We could not identify numbered questions in this paper.
+                        Please check the uploaded PDF.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            {% if topics %}
+
+                {% for topic in topics %}
+
+                <a href="/question-generator?topic={{ topic.title|urlencode }}"
+                   class="topic-card">
+
+                    <div class="topic-number">
+                        {{ "%02d"|format(loop.index) }}
+                    </div>
+
+                    <div class="topic-content">
+                        <h3>{{ topic.title }}</h3>
+                        <span>Section {{ topic.number }}</span>
+                    </div>
+
+                    <div class="topic-arrow">
+                        →
+                    </div>
+
+                </a>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-topics">
+                    <span>📚</span>
+                    <h3>No topics detected</h3>
+                    <p>
+                        We could not identify topics from this material.
+                        Please try uploading another document.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+        <!-- EXTRACTED TEXT -->
+        <section class="text-preview-card extracted-section">
+
+            <div class="preview-header">
+                <div>
+                    <h2>
+                        <span class="heading-star">📖</span>
+                        Extracted Text Preview
+                    </h2>
+
+                    <p>
+                        Text content extracted from your uploaded material
+                    </p>
+                </div>
+            </div>
+
+            <div class="extracted-text">
+                {{ text | safe }}
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM BUTTONS -->
+        <div class="result-buttons">
+
+            <a href="/study-material" class="analyze-button">
+                ↻ Analyze Another File
+            </a>
+
+            <a href="/dashboard" class="back-dashboard-button">
+                ⌂ Go to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

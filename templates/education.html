@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Education Selection - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1020;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #11182b;
+            border-bottom: 1px solid #293451;
+            padding: 18px 6%;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #6d28d9, #4f46e5);
+        }
+
+        /* EDUCATION SECTION */
+
+        .education-section {
+            min-height: calc(100vh - 75px);
+            background:
+                radial-gradient(circle at top left, #24204b 0%, transparent 40%),
+                linear-gradient(135deg, #0b1020, #171b3a);
+
+            padding: 65px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .education-container {
+            width: 100%;
+            max-width: 750px;
+            padding: 45px 50px;
+
+            background: linear-gradient(145deg, #1b2340, #20203f);
+
+            border: 1px solid #4c4380;
+            border-radius: 22px;
+
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* BADGE */
+
+        .badge {
+            display: inline-block;
+            background: #25234a;
+            border: 1px solid #55439a;
+            color: #c4b5fd;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        /* HEADING */
+
+        .education-container h1 {
+            color: #eee9ff;
+            font-size: 34px;
+            margin: 25px 0 15px;
+        }
+
+        .section-text {
+            color: #bdc7d9;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ddd6fe;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 15px 16px;
+
+            background: #11182b;
+            color: #f1f5f9;
+
+            border: 1px solid #45436b;
+            border-radius: 10px;
+
+            font-size: 15px;
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+        }
+
+        .form-group select option {
+            background: #171b32;
+            color: white;
+        }
+
+        .form-group input::placeholder {
+            color: #8490a8;
+        }
+
+        /* BUTTON */
+
+        .primary-button {
+            width: 100%;
+            padding: 16px;
+
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+
+            color: white;
+            border: none;
+            border-radius: 10px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            margin-top: 15px;
+
+            transition: 0.3s;
+        }
+
+        .primary-button:hover {
+            background: linear-gradient(135deg, #6d28d9, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(124, 58, 237, 0.25);
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .education-section {
+                padding: 35px 15px;
+            }
+
+            .education-container {
+                padding: 30px 22px;
+            }
+
+            .education-container h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Prep<span>Nexa</span>
+        </div>
+
+        <a href="/" class="nav-button">Home</a>
+
+    </nav>
+
+
+    <!-- EDUCATION SELECTION -->
+
+    <section class="education-section">
+
+        <div class="education-container">
+
+            <div class="badge">
+                🎓 Personalize Your Preparation
+            </div>
+
+            <h1>Tell Us About Your Education</h1>
+
+            <p class="section-text">
+                Select your education details so PrepNexa can
+                provide relevant syllabus, study material and
+                exam preparation tools.
+            </p>
+
+            <form action="/education" method="POST">
+
+                <div class="form-group">
+                    <label for="school_type">School / College</label>
+
+                    <select id="school_type" name="school_type" required>
+                        <option value="">Select</option>
+                        <option value="School">School</option>
+                        <option value="PU College">PU College</option>
+                        <option value="Engineering">Engineering</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="board">Board / Institution</label>
+
+                    <select id="board" name="board" required>
+                        <option value="">Select</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="branch_group"
+                     style="display: none;">
+
+                    <label for="branch">Engineering Branch</label>
+
+                    <select id="branch" name="branch">
+                        <option value="">Select Branch</option>
+                        <option value="CSE">Computer Science Engineering (CSE)</option>
+                        <option value="ISE">Information Science Engineering (ISE)</option>
+                        <option value="AI_DS">Artificial Intelligence & Data Science</option>
+                        <option value="ECE">Electronics & Communication Engineering (ECE)</option>
+                        <option value="EEE">Electrical & Electronics Engineering (EEE)</option>
+                        <option value="Mechanical">Mechanical Engineering</option>
+                        <option value="Civil">Civil Engineering</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="scheme_group"
+                     style="display: none;">
+
+                    <label for="vtu_scheme">Scheme</label>
+
+                    <select id="vtu_scheme" name="vtu_scheme">
+                        <option value="">Select Scheme</option>
+                        <option value="2022">2022 Scheme</option>
+                        <option value="2025">2025 Scheme</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="class_level">
+                        Class / Year / Semester
+                    </label>
+
+                    <select id="class_level"
+                            name="class_level" required>
+                        <option value="">Select</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="academic_year">Academic Year</label>
+
+                    <input type="text"
+                           id="academic_year"
+                           name="academic_year"
+                           placeholder="Example: 2026-27"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+
+                    <select id="subject" name="subject" required>
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Continue to Dashboard →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+<script>
+
+const schoolType = document.getElementById("school_type");
+const board = document.getElementById("board");
+const classLevel = document.getElementById("class_level");
+const subject = document.getElementById("subject");
+
+const branch = document.getElementById("branch");
+const branchGroup = document.getElementById("branch_group");
+
+const scheme = document.getElementById("vtu_scheme");
+const schemeGroup = document.getElementById("scheme_group");
+
+const boardOptions = {
+    "School": ["CBSE", "ICSE", "State Board"],
+
+    "PU College": [
+        "Karnataka PUE",
+        "Other State Board"
+    ],
+
+    "Engineering": [
+        "VTU",
+        "Autonomous University",
+        "Other University"
+    ]
+};
+
+const classOptions = {
+    "School": [
+        "Class 1", "Class 2", "Class 3", "Class 4", "Class 5",
+        "Class 6", "Class 7", "Class 8", "Class 9", "Class 10"
+    ],
+
+    "PU College": [
+        "1st PUC",
+        "2nd PUC"
+    ],
+
+    "Engineering": [
+        "Semester 1", "Semester 2", "Semester 3", "Semester 4",
+        "Semester 5", "Semester 6", "Semester 7", "Semester 8"
+    ]
+};
+
+const schoolSubjects = {
+    "CBSE": [
+        "Biology", "Chemistry", "Physics",
+        "Mathematics", "English", "Social Science"
+    ],
+
+    "ICSE": [
+        "Biology", "Chemistry", "Physics",
+        "Mathematics", "English",
+        "History & Civics", "Geography"
+    ],
+
+    "State Board": [
+        "Science", "Mathematics", "English", "Social Science"
+    ],
+
+    "Karnataka PUE": [
+        "Physics", "Chemistry", "Mathematics",
+        "Biology", "Computer Science", "English"
+    ],
+
+    "Other State Board": [
+        "Physics", "Chemistry", "Mathematics",
+        "Biology", "Computer Science", "English"
+    ]
+};
+
+
+function setDropdownMessage(dropdown, message) {
+
+    dropdown.innerHTML = "";
+
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = message;
+
+    dropdown.appendChild(option);
+}
+
+
+function resetSubjects(message = "Select Subject") {
+    setDropdownMessage(subject, message);
+}
+
+
+async function loadEngineeringSubjects() {
+
+    const institution = board.value;
+    const selectedScheme = scheme.value;
+    const selectedBranch = branch.value;
+    const semester = classLevel.value;
+
+    resetSubjects();
+
+    if (!institution || !selectedBranch || !semester) {
+        return;
+    }
+
+    if (
+        (institution === "VTU" ||
+         institution === "Other University") &&
+        !selectedScheme
+    ) {
+        return;
+    }
+
+    resetSubjects("Loading subjects...");
+
+    const params = new URLSearchParams({
+        institution: institution,
+        scheme: selectedScheme,
+        branch: selectedBranch,
+        semester: semester
+    });
+
+    try {
+
+        const response = await fetch(
+            `/get-engineering-subjects?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        resetSubjects("Select Subject");
+
+        if (data.success && data.subjects.length > 0) {
+
+            data.subjects.forEach(function(course) {
+
+                const option = document.createElement("option");
+
+                option.value = course.code;
+
+                option.textContent =
+                    `${course.code} - ${course.name} (${course.type})`;
+
+                subject.appendChild(option);
+
+            });
+
+        } else {
+
+            resetSubjects("No subjects added for this selection");
+
+        }
+
+    } catch (error) {
+
+        console.error("Error loading engineering subjects:", error);
+
+        resetSubjects("Unable to load subjects");
+
+    }
+}
+
+
+function updateSubjects() {
+
+    resetSubjects();
+
+    const selectedType = schoolType.value;
+    const selectedBoard = board.value;
+
+    if (
+        selectedType === "School" ||
+        selectedType === "PU College"
+    ) {
+
+        const subjects = schoolSubjects[selectedBoard] || [];
+
+        subjects.forEach(function(item) {
+
+            const option = document.createElement("option");
+
+            option.value = item;
+            option.textContent = item;
+
+            subject.appendChild(option);
+
+        });
+
+        return;
+    }
+
+    if (selectedType === "Engineering") {
+        loadEngineeringSubjects();
+    }
+}
+
+
+// SCHOOL / COLLEGE SELECTION
+
+schoolType.addEventListener("change", function() {
+
+    const selectedType = schoolType.value;
+
+    branchGroup.style.display =
+        selectedType === "Engineering" ? "block" : "none";
+
+    branch.required = selectedType === "Engineering";
+
+    branch.value = "";
+
+    schemeGroup.style.display = "none";
+    scheme.required = false;
+    scheme.value = "";
+
+    setDropdownMessage(board, "Select");
+    setDropdownMessage(classLevel, "Select");
+
+    resetSubjects();
+
+    (boardOptions[selectedType] || []).forEach(function(item) {
+
+        const option = document.createElement("option");
+
+        option.value = item;
+        option.textContent = item;
+
+        board.appendChild(option);
+
+    });
+
+    (classOptions[selectedType] || []).forEach(function(item) {
+
+        const option = document.createElement("option");
+
+        option.value = item;
+        option.textContent = item;
+
+        classLevel.appendChild(option);
+
+    });
+
+});
+
+
+// BOARD / INSTITUTION SELECTION
+
+board.addEventListener("change", function() {
+
+    const isVTU =
+        schoolType.value === "Engineering" &&
+        (
+            board.value === "VTU" ||
+            board.value === "Other University"
+        );
+
+    schemeGroup.style.display = isVTU ? "block" : "none";
+
+    scheme.required = isVTU;
+
+    if (!isVTU) {
+        scheme.value = "";
+    }
+
+    updateSubjects();
+
+});
+
+
+// OTHER SELECTIONS
+
+scheme.addEventListener("change", updateSubjects);
+
+branch.addEventListener("change", updateSubjects);
+
+classLevel.addEventListener("change", updateSubjects);
+
+</script>
+
+</body>
+</html>

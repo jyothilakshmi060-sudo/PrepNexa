@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn with Videos | PrepNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #f5f3ff;
+            background:
+                radial-gradient(circle at top right, #34205e, transparent 40%),
+                linear-gradient(135deg, #090817, #17102c, #090817);
+            padding: 30px 7%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b99aff;
+        }
+
+        .back {
+            color: #e5d9ff;
+            text-decoration: none;
+            border: 1px solid #8062b5;
+            padding: 11px 18px;
+            border-radius: 9px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 35px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #352052;
+            color: #d8bdff;
+            padding: 9px 17px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #bd9aff;
+        }
+
+        .hero p {
+            color: #bcb4d1;
+            line-height: 1.8;
+        }
+
+        .search-box {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 30px;
+            background: rgba(40, 29, 67, 0.8);
+            border: 1px solid rgba(183, 151, 255, 0.3);
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #655080;
+            border-radius: 10px;
+            outline: none;
+            background: #171229;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #bd9aff;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #8055c4;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a071e4;
+        }
+
+        .result {
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 24px;
+            border: 1px solid #7956a9;
+            border-radius: 15px;
+            background: rgba(40, 29, 67, 0.8);
+            text-align: center;
+        }
+
+        .result h2 {
+            margin-bottom: 12px;
+        }
+
+        .result p {
+            color: #c7bfd8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            background: #d52c45;
+            color: white;
+            padding: 13px 21px;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .youtube-link:hover {
+            background: #f0445d;
+        }
+
+        .suggestions {
+            max-width: 850px;
+            margin: 45px auto;
+        }
+
+        .suggestions h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .topic {
+            padding: 20px;
+            background: rgba(40, 29, 67, 0.75);
+            border: 1px solid rgba(183, 151, 255, 0.2);
+            border-radius: 13px;
+            color: #e8ddff;
+            text-align: center;
+        }
+
+        .topic span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 18px;
+            color: #c7bfd8;
+            background: rgba(30, 25, 49, 0.8);
+            border-left: 4px solid #a77ae8;
+            border-radius: 9px;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            color: #8f87a4;
+            margin-top: 45px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 5%;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Prep<span>Nexa</span></div>
+        <a href="/dashboard" class="back">← Dashboard</a>
+    </nav>
+
+    <section class="hero">
+        <div class="tag">SMART VIDEO LEARNING</div>
+
+        <h1>Learn with <span>Videos</span></h1>
+
+        <p>
+            Enter a subject or topic and discover educational videos
+            that can help you understand concepts, revise lessons,
+            and prepare for examinations.
+        </p>
+    </section>
+
+    <section class="search-box">
+
+        <form method="POST" action="/learn-videos">
+
+            <label for="topic">What do you want to learn today?</label>
+
+            <div class="search-row">
+                <input
+                    type="text"
+                    id="topic"
+                    name="topic"
+                    placeholder="Example: Data Structures, DBMS, Photosynthesis..."
+                    value="{{ topic }}"
+                    required
+                >
+
+                <button type="submit">Find Videos 🔍</button>
+            </div>
+
+        </form>
+
+    </section>
+
+    {% if video_search_url %}
+    <section class="result">
+
+        <h2>Videos for: {{ topic }}</h2>
+
+        <p>
+            Your topic search is ready. Open YouTube to explore
+            available tutorials and educational videos.
+        </p>
+
+        <a
+            href="{{ video_search_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="youtube-link"
+        >
+            ▶ Watch Learning Videos
+        </a>
+
+    </section>
+    {% endif %}
+
+    <section class="suggestions">
+
+        <h2>Explore Popular Learning Topics</h2>
+
+        <div class="topic-grid">
+
+            <div class="topic">
+                <span>💻</span>
+                Programming
+            </div>
+
+            <div class="topic">
+                <span>🧠</span>
+                Artificial Intelligence
+            </div>
+
+            <div class="topic">
+                <span>🌐</span>
+                Computer Networks
+            </div>
+
+            <div class="topic">
+                <span>🗄️</span>
+                Database Management
+            </div>
+
+            <div class="topic">
+                <span>📊</span>
+                Data Structures
+            </div>
+
+            <div class="topic">
+                <span>🔬</span>
+                Science and Mathematics
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="info">
+        <strong>Learning tip:</strong> Watch a lesson, write down the
+        important concepts, and then use PrepNexa's Question Generator
+        and Answer Evaluation features to practise what you learned.
+        Video results are provided by YouTube; availability and quality
+        depend on the video creators.
+    </div>
+
+    <footer>
+        © 2026 PrepNexa | Learn Smart. Prepare Better.
+    </footer>
+
+</body>
+</html>

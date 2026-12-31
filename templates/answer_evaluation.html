@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Answer Lab | PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .example-section {
+            margin-top: 25px;
+        }
+
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .example-card {
+            padding: 18px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #111827;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .example-card:hover {
+            border-color: #818cf8;
+            transform: translateY(-3px);
+        }
+
+        .example-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .example-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .answer-lab-improved {
+            margin-top: 22px;
+            padding: 22px;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            background: #172033;
+            color: white;
+        }
+
+        .answer-lab-improved h3 {
+            margin-bottom: 15px;
+        }
+
+        .answer-lab-improved p {
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+
+        .reference-formula,
+        .reference-diagram {
+            margin-top: 20px;
+        }
+
+        .reference-formula pre,
+        .reference-diagram pre {
+            background: #0b1120;
+            color: #a5f3fc;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+        }
+
+        .answer-lab-insight {
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            Prep<span>Nexa</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+
+        <a href="/dashboard" class="nav-button">
+            Back to Dashboard
+        </a>
+    </nav>
+
+
+    <main class="answer-lab-page">
+
+        <div class="answer-lab-container">
+
+            <div class="answer-lab-heading">
+
+                <span class="answer-lab-brand">
+                    ✦ PREPNEXA AI LEARNING STUDIO
+                </span>
+
+                <h1>
+                    AI Answer <span>Lab</span>
+                </h1>
+
+                <p>
+                    Improve your answers, identify missing concepts
+                    and prepare better for your examinations.
+                </p>
+
+            </div>
+
+
+            <!-- EXAMPLE QUESTIONS -->
+
+            <section class="answer-lab-card example-section">
+
+                <h2>📚 Try Example Questions</h2>
+
+                <p>
+                    Select an example question to fill the evaluation form.
+                </p>
+
+                <div class="example-list">
+
+                    <button type="button"
+                            class="example-card"
+                            onclick="loadExample('binary')">
+
+                        <h3>01. Binary Search</h3>
+                        <p>Explain Binary Search with an example and time complexity.</p>
+
+                    </button>
+
+                    <button type="button"
+                            class="example-card"
+                            onclick="loadExample('complexity')">
+
+                        <h3>02. Time Complexity</h3>
+                        <p>Explain Big-O notation with formulas and examples.</p>
+
+                    </button>
+
+                    <button type="button"
+                            class="example-card"
+                            onclick="loadExample('osi')">
+
+                        <h3>03. OSI Model</h3>
+                        <p>Explain the seven layers of the OSI model.</p>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVALUATION FORM -->
+
+            <section class="answer-lab-card">
+
+                <h2>✍️ Evaluate Your Answer</h2>
+
+                <p>
+                    Enter your question and answer or select an example above.
+                </p>
+
+                <form method="POST"
+                      action="/answer-evaluation"
+                      class="answer-lab-form">
+
+                    <label for="question">Your Question</label>
+
+                    <textarea
+                        id="question"
+                        name="question"
+                        placeholder="Enter your question here..."
+                        required>{{ evaluation.question if evaluation and evaluation.question else '' }}</textarea>
+
+
+                    <label for="answer">Your Answer</label>
+
+                    <textarea
+                        id="answer"
+                        name="answer"
+                        placeholder="Write your answer here..."
+                        required></textarea>
+
+
+                    <button type="submit"
+                            class="answer-lab-submit">
+                        ✨ Evaluate My Answer
+                    </button>
+
+                </form>
+
+                {% if evaluation and evaluation.error %}
+
+                    <div class="answer-lab-error">
+                        {{ evaluation.error }}
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- EVALUATION REPORT -->
+
+            {% if evaluation and not evaluation.error %}
+
+                <section class="answer-lab-card">
+
+                    <h2>📊 Your Evaluation Report</h2>
+
+                    <div class="answer-lab-score">
+
+                        <div class="answer-lab-score-ring"
+                             style="--score: {{ evaluation.score }}%;">
+
+                            <strong>{{ evaluation.score }}%</strong>
+                            <span>Keyword Match</span>
+
+                        </div>
+
+                        <div class="answer-lab-score-info">
+
+                            <h3>{{ evaluation.correctness }}</h3>
+
+                            <p>
+                                Your answer has been compared with
+                                the expected reference answer.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MISSING KEY POINTS -->
+
+                    <div class="answer-lab-result-grid">
+
+                        <div class="answer-lab-insight">
+
+                            <h3>✅ Missing Key Points</h3>
+
+                            {% if evaluation.missing_points %}
+
+                                <ul>
+                                    {% for point in evaluation.missing_points %}
+                                        <li>{{ point }}</li>
+                                    {% endfor %}
+                                </ul>
+
+                            {% else %}
+
+                                <p>
+                                    Great! No major key points were identified as missing.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- IMPROVEMENT COACH -->
+
+                        <div class="answer-lab-insight">
+
+                            <h3>💡 AI Improvement Coach</h3>
+
+                            <ul>
+                                {% for suggestion in evaluation.suggestions %}
+                                    <li>{{ suggestion }}</li>
+                                {% endfor %}
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPLETE REFERENCE ANSWER -->
+
+                    <div class="answer-lab-improved">
+
+                        <h3>📘 Complete Exam-Ready Reference Answer</h3>
+
+                        <p>{{ evaluation.improved_answer }}</p>
+
+                        {% if evaluation.formula %}
+
+                            <div class="reference-formula">
+
+                                <h3>📐 Important Formula</h3>
+
+                                <pre>{{ evaluation.formula }}</pre>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if evaluation.diagram %}
+
+                            <div class="reference-diagram">
+
+                                <h3>📊 Diagram</h3>
+
+                                <pre>{{ evaluation.diagram }}</pre>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- EXAMPLE DATA -->
+
+    <script>
+
+        const examples = {
+
+            binary: {
+                question: "Explain Binary Search with an example, algorithm and time complexity.",
+
+                answer: `Binary Search is an efficient searching algorithm used to find an element in a sorted array.
+
+Working:
+1. Find the middle element.
+2. Compare it with the search key.
+3. If equal, the element is found.
+4. If the key is smaller, search the left half.
+5. If larger, search the right half.
+6. Repeat until the element is found or the search space is empty.
+
+Example:
+Array = [10, 20, 30, 40, 50, 60, 70]
+Search key = 50
+
+Middle element = 40.
+Since 50 is greater than 40, search the right half.
+The next middle element is 60.
+Since 50 is smaller than 60, search the left half.
+The element 50 is found.
+
+Algorithm:
+1. Set low = 0 and high = n - 1.
+2. Calculate mid.
+3. Compare array[mid] with the key.
+4. Update low or high.
+5. Repeat until found or low > high.
+
+Time Complexity:
+Best Case: O(1)
+Average Case: O(log n)
+Worst Case: O(log n)`,
+
+                formula: "mid = floor((low + high) / 2)\n\nBest Case = O(1)\nAverage Case = O(log n)\nWorst Case = O(log n)",
+
+                diagram: `       BINARY SEARCH
+
+ [10] [20] [30] [40] [50] [60] [70]
+                   |
+              Middle = 40
+
+       Search key = 50
+
+       50 > 40
+       Search right half
+
+                  [50] [60] [70]
+                    |
+                Find 50!
+
+             ELEMENT FOUND`
+            },
+
+
+            complexity: {
+                question: "Explain time complexity and Big-O notation with examples.",
+
+                answer: `Time Complexity describes how the running time of an algorithm increases as the input size increases.
+
+Big-O Notation represents the upper bound of an algorithm's growth rate.
+
+Common time complexities:
+
+1. O(1) - Constant time.
+   Example: Accessing an array element.
+
+2. O(log n) - Logarithmic time.
+   Example: Binary Search.
+
+3. O(n) - Linear time.
+   Example: Linear Search.
+
+4. O(n log n) - Linearithmic time.
+   Example: Merge Sort.
+
+5. O(n²) - Quadratic time.
+   Example: Bubble Sort.
+
+Example:
+A loop that executes n times has O(n) time complexity.
+
+Big-O notation helps compare algorithm efficiency.`,
+
+                formula: "T(n) = O(f(n))\n\nO(1) - Constant\nO(log n) - Logarithmic\nO(n) - Linear\nO(n log n) - Linearithmic\nO(n²) - Quadratic",
+
+                diagram: `   TIME COMPLEXITY
+
+   O(1)       Constant
+   O(log n)   Logarithmic
+   O(n)       Linear
+   O(n log n) Linearithmic
+   O(n²)      Quadratic
+
+   Increasing input size →`
+            },
+
+
+            osi: {
+                question: "Explain the seven layers of the OSI reference model with a diagram.",
+
+                answer: `The OSI (Open Systems Interconnection) model is a conceptual framework that explains how data is communicated between computers over a network.
+
+It consists of seven layers.
+
+1. Physical Layer:
+   Transmits raw bits through the physical medium.
+
+2. Data Link Layer:
+   Provides node-to-node data transfer using frames.
+
+3. Network Layer:
+   Handles logical addressing and routing.
+
+4. Transport Layer:
+   Provides end-to-end data delivery.
+
+5. Session Layer:
+   Establishes and manages communication sessions.
+
+6. Presentation Layer:
+   Handles translation, encryption and compression.
+
+7. Application Layer:
+   Provides network services to user applications.
+
+The OSI model makes network communication easier to understand.`,
+
+                formula: "7 - Application\n6 - Presentation\n5 - Session\n4 - Transport\n3 - Network\n2 - Data Link\n1 - Physical",
+
+                diagram: `       OSI MODEL
+
+  +-----------------------+
+  | 7. Application Layer  |
+  +-----------------------+
+  | 6. Presentation Layer |
+  +-----------------------+
+  | 5. Session Layer      |
+  +-----------------------+
+  | 4. Transport Layer    |
+  +-----------------------+
+  | 3. Network Layer      |
+  +-----------------------+
+  | 2. Data Link Layer    |
+  +-----------------------+
+  | 1. Physical Layer     |
+  +-----------------------+`
+            }
+
+        };
+
+
+        function loadExample(name) {
+
+            const example = examples[name];
+
+            document.getElementById("question").value =
+                example.question;
+
+            document.getElementById("answer").value =
+                example.answer;
+
+        }
+
+    </script>
+
+</body>
+</html>

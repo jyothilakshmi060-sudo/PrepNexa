@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Learning | PrepNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .topic-card, .diagram-card, .drawing-card {
+            background: #172033;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 10px;
+            color: #e2e8f0;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #7c3aed;
+        }
+
+        .diagram-card img {
+            width: 100%;
+            max-width: 550px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        h2, h3 {
+            color: #c4b5fd;
+            margin-bottom: 15px;
+        }
+
+        .drawing-card h2 {
+            color: #a78bfa;
+        }
+
+        .drawing-card h3 {
+            margin-top: 22px;
+            color: #93c5fd;
+        }
+
+        .drawing-card ol, .drawing-card ul {
+            padding-left: 25px;
+            line-height: 1.9;
+            color: #e2e8f0;
+        }
+
+        .exam-tip {
+            margin-top: 22px;
+            padding: 15px;
+            background: #25334d;
+            border-left: 4px solid #a78bfa;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        #message {
+            margin-top: 20px;
+            color: #fbbf24;
+        }
+
+        .section-heading {
+            margin: 30px 0 20px;
+            color: #a78bfa;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Diagram Learning</h1>
+
+    <p class="subtitle">
+        Explore diagrams and learn how to draw them easily for exams.
+    </p>
+
+    <div class="topic-card">
+
+        <label for="topicDropdown">Select Topic</label>
+
+        <select id="topicDropdown">
+            <option value="">-- Select a Topic --</option>
+            <option value="Life Processes">Life Processes</option>
+            <option value="Human Digestive System">Human Digestive System</option>
+            <option value="Human Respiratory System">Human Respiratory System</option>
+            <option value="Human Heart">Human Heart</option>
+            <option value="Nephron">Nephron</option>
+            <option value="Photosynthesis">Photosynthesis</option>
+            <option value="Transportation in Plants">Transportation in Plants</option>
+            <option value="Electric Circuit">Electric Circuit</option>
+            <option value="Human Brain">Human Brain</option>
+        </select>
+
+        <label for="customTopic">Or Enter Your Own Topic</label>
+
+        <input
+            type="text"
+            id="customTopic"
+            placeholder="Example: Structure of a Neuron"
+        >
+
+        <button onclick="findDiagrams()">Find Diagrams</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <!-- TEXTBOOK DIAGRAMS -->
+
+    <h2 class="section-heading">Available Diagrams</h2>
+
+    <div id="diagramResults">
+
+        {% if diagrams %}
+            {% for diagram in diagrams %}
+                <div class="diagram-card">
+                    <h3>Textbook Diagram {{ loop.index }}</h3>
+                    <p>Page Number: {{ diagram.page }}</p>
+
+                    <img
+                        src="{{ url_for('serve_diagram', filename=diagram.filename) }}"
+                        alt="Textbook Diagram"
+                    >
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="diagram-card">
+                <h3>No Diagrams Available Yet</h3>
+                <p>Select or enter a topic to search for diagrams.</p>
+            </div>
+        {% endif %}
+
+    </div>
+<!-- TOPIC RELATED DIAGRAM -->
+
+<div id="topicDiagram" class="diagram-card hidden">
+
+    <h2>Topic Related Diagram</h2>
+
+    <img
+        id="topicDiagramImage"
+        src=""
+        alt="Topic Related Diagram"
+        style="width:100%; max-width:550px; display:block; margin:20px auto; border-radius:10px;"
+    >
+
+</div>
+    <!-- DRAWING INSTRUCTIONS -->
+
+    <div id="drawingGuide" class="drawing-card hidden">
+
+        <h2 id="guideTitle">How to Draw the Diagram</h2>
+
+        <p id="guideDescription"></p>
+
+        <h3>Step-by-Step Drawing Instructions</h3>
+        <ol id="drawingSteps"></ol>
+
+        <h3>Important Labels</h3>
+        <ul id="drawingLabels"></ul>
+
+        <div class="exam-tip">
+            <strong>Exam Tip:</strong>
+            <span id="examTip"></span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const topicImages = {
+    "Life Processes": "life_processes.png",
+    "Human Digestive System": "human_digestive_system.png",
+    "Human Respiratory System": "human_respiratory_system.png",
+    "Human Heart": "human_heart.png",
+    "Nephron": "nephron.png",
+    "Photosynthesis": "photosynthesis.png",
+    "Transportation in Plants": "transportation_in_plants.png",
+    "Electric Circuit": "electric_circuit.png",
+    "Human Brain": "human_brain.png"
+};
+
+    const drawingGuides = {
+
+        "Life Processes": {
+            description: "Draw a simple concept map showing the important life processes.",
+            steps: [
+                "Draw one big circle in the centre of your page.",
+                "Write Life Processes inside the circle.",
+                "Draw five small circles around the centre.",
+                "Connect each small circle to the centre using straight lines.",
+                "Write one life process in each circle."
+            ],
+            labels: [
+                "Nutrition",
+                "Respiration",
+                "Transportation",
+                "Excretion",
+                "Photosynthesis"
+            ],
+            tip: "Keep the centre circle large and arrange the five processes evenly around it."
+        },
+
+        "Human Digestive System": {
+            description: "Draw the main organs involved in the digestion of food.",
+            steps: [
+                "Draw a small mouth at the top.",
+                "Draw a long tube going downwards for the oesophagus.",
+                "Draw a J-shaped stomach.",
+                "Draw the liver above the stomach.",
+                "Draw the small intestine using several loops.",
+                "Draw a bigger outer loop for the large intestine.",
+                "Add the final opening at the bottom."
+            ],
+            labels: [
+                "Mouth",
+                "Oesophagus",
+                "Liver",
+                "Stomach",
+                "Small Intestine",
+                "Large Intestine",
+                "Anus"
+            ],
+            tip: "Draw the small intestine inside the large intestine and label each organ clearly."
+        },
+
+        "Human Respiratory System": {
+            description: "Draw the respiratory organs that help us breathe.",
+            steps: [
+                "Draw the nose and nasal cavity at the top.",
+                "Draw a vertical tube for the trachea.",
+                "Split the trachea into two branches.",
+                "Draw two oval-shaped lungs on both sides.",
+                "Add small branches inside the lungs.",
+                "Draw a curved diaphragm below the lungs."
+            ],
+            labels: [
+                "Nasal Cavity",
+                "Trachea",
+                "Bronchi",
+                "Lungs",
+                "Diaphragm"
+            ],
+            tip: "Keep both lungs on either side of the trachea and show the diaphragm below them."
+        },
+
+        "Human Heart": {
+            description: "Draw the four chambers of the human heart and its main blood vessels.",
+            steps: [
+                "Draw the outer heart shape.",
+                "Divide the inside into four chambers.",
+                "Draw the upper two chambers.",
+                "Draw the lower two chambers.",
+                "Add the main blood vessels at the top.",
+                "Use blue and red to distinguish the two blood pathways."
+            ],
+            labels: [
+                "Right Atrium",
+                "Right Ventricle",
+                "Left Atrium",
+                "Left Ventricle",
+                "Aorta",
+                "Vena Cava",
+                "Pulmonary Artery",
+                "Pulmonary Vein"
+            ],
+            tip: "Remember that the right and left sides of the heart are named from the person's point of view."
+        },
+
+        "Nephron": {
+            description: "Draw the basic structure of a nephron, the functional unit of the kidney.",
+            steps: [
+                "Draw a small cup-like structure at the top.",
+                "Draw a small tangled ball inside the cup.",
+                "Draw a twisted tube coming out of the cup.",
+                "Draw a long U-shaped loop.",
+                "Draw another twisted tube after the loop.",
+                "Draw a collecting duct going downwards."
+            ],
+            labels: [
+                "Bowman's Capsule",
+                "Glomerulus",
+                "Proximal Convoluted Tubule",
+                "Loop of Henle",
+                "Distal Convoluted Tubule",
+                "Collecting Duct"
+            ],
+            tip: "Make the U-shaped Loop of Henle clearly visible and label the parts in order."
+        },
+
+        "Photosynthesis": {
+            description: "Draw a plant showing how it prepares food using sunlight.",
+            steps: [
+                "Draw a small plant with roots, stem and leaves.",
+                "Draw the sun near the plant.",
+                "Draw arrows from the sun towards the leaves.",
+                "Draw an arrow showing carbon dioxide entering the leaves.",
+                "Draw an arrow showing oxygen leaving the leaves.",
+                "Draw an arrow showing water entering through the roots."
+            ],
+            labels: [
+                "Sunlight",
+                "Carbon Dioxide",
+                "Water",
+                "Oxygen",
+                "Leaves",
+                "Roots"
+            ],
+            tip: "Use arrows to clearly show what enters and leaves the plant."
+        },
+
+        "Transportation in Plants": {
+            description: "Draw a plant showing the movement of water and food.",
+            steps: [
+                "Draw a plant with roots, stem and leaves.",
+                "Draw two parallel tubes inside the stem.",
+                "Label the first tube Xylem.",
+                "Draw an upward arrow for water movement.",
+                "Label the second tube Phloem.",
+                "Draw arrows showing food movement through the plant."
+            ],
+            labels: [
+                "Roots",
+                "Stem",
+                "Leaves",
+                "Xylem",
+                "Phloem",
+                "Water",
+                "Food"
+            ],
+            tip: "Show water movement upwards through xylem and food movement through phloem."
+        },
+
+        "Electric Circuit": {
+            description: "Draw a simple electric circuit containing a battery, bulb and switch.",
+            steps: [
+                "Draw a rectangle using straight lines.",
+                "Draw a battery on the left side.",
+                "Draw a bulb at the top.",
+                "Draw a switch at the bottom.",
+                "Connect all the components using wires.",
+                "Show a closed switch to represent a complete circuit."
+            ],
+            labels: [
+                "Battery",
+                "Bulb",
+                "Switch",
+                "Connecting Wires"
+            ],
+            tip: "Use a ruler for the wires and show the circuit as a complete closed path."
+        },
+
+        "Human Brain": {
+            description: "Draw the main parts of the human brain.",
+            steps: [
+                "Draw a large oval-like shape for the cerebrum.",
+                "Add curved lines inside to show brain folds.",
+                "Divide the cerebrum into the main lobes.",
+                "Draw a smaller rounded structure at the back for the cerebellum.",
+                "Draw a short stem below for the brainstem.",
+                "Label each part clearly."
+            ],
+            labels: [
+                "Frontal Lobe",
+                "Parietal Lobe",
+                "Temporal Lobe",
+                "Occipital Lobe",
+                "Cerebellum",
+                "Brainstem"
+            ],
+            tip: "Draw the cerebellum at the back and below the cerebrum, with the brainstem extending downwards."
+        }
+
+    };
+
+    function findDiagrams() {
+
+        const dropdown =
+            document.getElementById("topicDropdown").value;
+
+        const custom =
+            document.getElementById("customTopic").value.trim();
+
+        const topic = custom || dropdown;
+
+        if (!topic) {
+            document.getElementById("message").textContent =
+                "Please select or enter a topic.";
+            return;
+        }
+
+        window.location.href =
+            "/diagram-learning?topic=" + encodeURIComponent(topic);
+    }
+
+    function showDrawingGuide(topic) {
+
+        const guide = drawingGuides[topic];
+
+        const guideBox = document.getElementById("drawingGuide");
+
+        if (!guide) {
+            guideBox.classList.add("hidden");
+            return;
+        }
+
+        guideBox.classList.remove("hidden");
+        guideBox.classList.remove("hidden");
+
+const diagramBox = document.getElementById("topicDiagram");
+const diagramImage = document.getElementById("topicDiagramImage");
+
+if (topicImages[topic]) {
+    diagramBox.classList.remove("hidden");
+
+    diagramImage.src =
+        "{{ url_for('static', filename='diagrams/') }}" + topicImages[topic];
+} else {
+    diagramBox.classList.add("hidden");
+}
+
+        document.getElementById("guideTitle").textContent =
+            "How to Draw: " + topic;
+
+        document.getElementById("guideDescription").textContent =
+            guide.description;
+
+        const stepsList = document.getElementById("drawingSteps");
+        stepsList.innerHTML = "";
+
+        guide.steps.forEach(step => {
+            const li = document.createElement("li");
+            li.textContent = step;
+            stepsList.appendChild(li);
+        });
+
+        const labelsList = document.getElementById("drawingLabels");
+        labelsList.innerHTML = "";
+
+        guide.labels.forEach(label => {
+            const li = document.createElement("li");
+            li.textContent = label;
+            labelsList.appendChild(li);
+        });
+
+        document.getElementById("examTip").textContent =
+            guide.tip;
+    }
+
+    // Display the guide for the selected topic after page loads.
+
+    const selectedTopic =
+        {{ selected_topic | default('', true) | tojson }};
+
+    if (selectedTopic) {
+
+        const dropdown = document.getElementById("topicDropdown");
+
+        dropdown.value = selectedTopic;
+
+        if (!dropdown.value) {
+            document.getElementById("customTopic").value =
+                selectedTopic;
+        }
+
+        showDrawingGuide(selectedTopic);
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTU SGPA & CGPA Calculator | PrepNexa</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #090b18, #21143c, #090b18);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    background: #7651d5;
+    padding: 12px 18px;
+    border-radius: 9px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #c9c2db;
+    line-height: 1.6;
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #7456bd;
+    border-radius: 10px;
+    background: #21183b;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.tabs button.active {
+    background: #7651d5;
+}
+
+.panel {
+    display: none;
+    background: rgba(39, 31, 67, 0.9);
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #604a91;
+}
+
+.panel.active {
+    display: block;
+}
+
+.panel h2 {
+    margin-bottom: 12px;
+}
+
+.note {
+    color: #c9c2db;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.subject-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #110e20;
+    border: 1px solid #65518e;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a78bfa;
+}
+
+.remove-btn {
+    padding: 10px 13px;
+    background: #a52c49;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #7651d5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    margin-right: 8px;
+}
+
+.action-btn:hover {
+    background: #9875f2;
+}
+
+.result {
+    margin-top: 22px;
+    padding: 22px;
+    background: #17112c;
+    border: 1px solid #a78bfa;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result h3 {
+    color: #c4a7ff;
+    margin-bottom: 10px;
+}
+
+.result .number {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.error {
+    margin-top: 15px;
+    padding: 12px;
+    background: #512333;
+    border-radius: 8px;
+    color: #ffc5d1;
+}
+
+@media(max-width: 600px) {
+    .subject-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .subject-row .remove-btn {
+        grid-column: span 2;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Prep<span>Nexa</span></div>
+    <a href="{{ url_for('vtu_connect') }}" class="back-btn">
+        ← Back to VTU Connect
+    </a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>VTU SGPA & CGPA Calculator</h1>
+        <p>
+            Calculate your semester performance and overall
+            academic performance using credits and grade points.
+        </p>
+    </div>
+
+    <div class="tabs">
+        <button type="button" class="active"
+                onclick="showTab('sgpa', this)">
+            SGPA Calculator
+        </button>
+
+        <button type="button"
+                onclick="showTab('cgpa', this)">
+            CGPA Calculator
+        </button>
+    </div>
+
+    <!-- SGPA CALCULATOR -->
+
+    <div class="panel active" id="sgpa">
+
+        <h2>Semester SGPA</h2>
+
+        <p class="note">
+            Enter each subject's credit and earned grade point.
+            SGPA = Total (Credits × Grade Points) / Total Credits.
+        </p>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="calculation_type"
+                   value="sgpa">
+
+            <div id="subjects">
+
+                <div class="subject-row">
+                    <input type="number"
+                           name="credit[]"
+                           placeholder="Subject credits"
+                           min="0.1"
+                           step="any"
+                           required>
+
+                    <input type="number"
+                           name="grade[]"
+                           placeholder="Grade point (0–10)"
+                           min="0"
+                           max="10"
+                           step="any"
+                           required>
+
+                    <button type="button"
+                            class="remove-btn"
+                            onclick="removeRow(this)">
+                        Remove
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="action-btn"
+                    onclick="addSubject()">
+                + Add Subject
+            </button>
+
+            <br>
+
+            <button type="submit" class="action-btn">
+                Calculate SGPA
+            </button>
+
+        </form>
+
+        {% if sgpa_result is not none %}
+        <div class="result">
+            <h3>Your SGPA</h3>
+            <div class="number">{{ sgpa_result }}</div>
+            <p>Out of 10</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+    </div>
+
+    <!-- CGPA CALCULATOR -->
+
+    <div class="panel" id="cgpa">
+
+        <h2>Overall CGPA</h2>
+
+        <p class="note">
+            Enter each semester's SGPA and total semester credits.
+            CGPA = Sum (SGPA × Semester Credits) / Total Credits.
+        </p>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="calculation_type"
+                   value="cgpa">
+
+            <div id="semesters">
+
+                <div class="subject-row">
+                    <input type="number"
+                           name="sgpa[]"
+                           placeholder="Semester SGPA"
+                           min="0"
+                           max="10"
+                           step="any"
+                           required>
+
+                    <input type="number"
+                           name="semester_credit[]"
+                           placeholder="Semester credits"
+                           min="0.1"
+                           step="any"
+                           required>
+
+                    <button type="button"
+                            class="remove-btn"
+                            onclick="removeRow(this)">
+                        Remove
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="action-btn"
+                    onclick="addSemester()">
+                + Add Semester
+            </button>
+
+            <br>
+
+            <button type="submit" class="action-btn">
+                Calculate CGPA
+            </button>
+
+        </form>
+
+        {% if cgpa_result is not none %}
+        <div class="result">
+            <h3>Your CGPA</h3>
+            <div class="number">{{ cgpa_result }}</div>
+            <p>Out of 10</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function showTab(tabId, button) {
+
+    document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(tabId).classList.add("active");
+    button.classList.add("active");
+}
+
+function addSubject() {
+
+    const container = document.getElementById("subjects");
+
+    const row = document.createElement("div");
+    row.className = "subject-row";
+
+    row.innerHTML = `
+        <input type="number"
+               name="credit[]"
+               placeholder="Subject credits"
+               min="0.1"
+               step="any"
+               required>
+
+        <input type="number"
+               name="grade[]"
+               placeholder="Grade point (0–10)"
+               min="0"
+               max="10"
+               step="any"
+               required>
+
+        <button type="button"
+                class="remove-btn"
+                onclick="removeRow(this)">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(row);
+}
+
+function addSemester() {
+
+    const container = document.getElementById("semesters");
+
+    const row = document.createElement("div");
+    row.className = "subject-row";
+
+    row.innerHTML = `
+        <input type="number"
+               name="sgpa[]"
+               placeholder="Semester SGPA"
+               min="0"
+               max="10"
+               step="any"
+               required>
+
+        <input type="number"
+               name="semester_credit[]"
+               placeholder="Semester credits"
+               min="0.1"
+               step="any"
+               required>
+
+        <button type="button"
+                class="remove-btn"
+                onclick="removeRow(this)">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(row);
+}
+
+function removeRow(button) {
+
+    const container = button.parentElement.parentElement;
+
+    if (container.children.length > 1) {
+        button.parentElement.remove();
+    } else {
+        alert("At least one entry is required.");
+    }
+}
+
+</script>
+
+</body>
+</html>

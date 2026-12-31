@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Certificate Courses | PrepNexa</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#100d25,#21143e,#100d25);
+    color: white;
+    min-height: 100vh;
+}
+
+nav {
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff20;
+    background: #160f2a;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b69aff;
+}
+
+.dashboard-btn {
+    text-decoration: none;
+    color: white;
+    background: #7045cf;
+    padding: 11px 19px;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 22px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.hero-icon {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #b69aff;
+}
+
+.hero p {
+    color: #c9bfdc;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin: 25px 0 35px;
+}
+
+.stat {
+    background: #251b40;
+    border: 1px solid #ffffff18;
+    border-radius: 13px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat h2 {
+    color: #c2aaff;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.stat p {
+    color: #c8bfdc;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px 18px;
+    background: #211735;
+    border: 1px solid #7054a5;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.search-box:focus {
+    border-color: #b69aff;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    border: 1px solid #644d8d;
+    background: #251b40;
+    color: #ded4f0;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #7045cf;
+    color: white;
+    border-color: #a78bfa;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.course-card {
+    background: linear-gradient(145deg,#2d2148,#211832);
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 270px;
+    transition: .25s;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    border-color: #a78bfa;
+    box-shadow: 0 12px 28px #00000035;
+}
+
+.course-icon {
+    font-size: 32px;
+    margin-bottom: 13px;
+}
+
+.platform {
+    color: #b9a2ed;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.course-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.course-card p {
+    color: #c7bdd9;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.category-tag {
+    display: inline-block;
+    background: #49346e;
+    color: #e2d6ff;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.certificate-status {
+    font-size: 12px;
+    color: #a9e6c1;
+    margin-bottom: 17px;
+    line-height: 1.5;
+}
+
+.certificate-status.conditional {
+    color: #f5d28a;
+}
+
+.enroll-btn {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background: #7045cf;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.enroll-btn:hover {
+    background: #8b65e5;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    color: #c9bfdc;
+    background: #251b40;
+    border-radius: 12px;
+}
+
+.info-box {
+    margin-top: 35px;
+    background: #302346;
+    border-left: 4px solid #a78bfa;
+    padding: 20px;
+    border-radius: 9px;
+    color: #d8cdea;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9d91b6;
+    font-size: 13px;
+}
+
+@media(max-width:900px) {
+    .course-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .course-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Prep<span>Nexa</span></div>
+    <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+        ← Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🎓</div>
+        <h1>Free <span>Certificate Courses</span></h1>
+        <p>
+            Explore free online courses from trusted learning platforms.
+            Learn new skills, complete courses and earn certificates
+            or digital credentials where offered.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <h2>13+</h2>
+            <p>Learning Platforms</p>
+        </div>
+        <div class="stat">
+            <h2>8+</h2>
+            <p>Skill Categories</p>
+        </div>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Official Platform Links</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">🔎 Explore Learning Opportunities</h2>
+
+        <input
+            type="text"
+            id="courseSearch"
+            class="search-box"
+            placeholder="Search Python, AI, Data Science, Google, Cisco..."
+            oninput="filterCourses()"
+        >
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="All">All Courses</button>
+            <button class="filter-btn" data-category="Programming">Programming</button>
+            <button class="filter-btn" data-category="AI">Artificial Intelligence</button>
+            <button class="filter-btn" data-category="Data">Data Science</button>
+            <button class="filter-btn" data-category="Web">Web Development</button>
+            <button class="filter-btn" data-category="Cybersecurity">Cybersecurity</button>
+            <button class="filter-btn" data-category="Cloud">Cloud Computing</button>
+            <button class="filter-btn" data-category="Marketing">Digital Marketing</button>
+            <button class="filter-btn" data-category="Business">Business Skills</button>
+        </div>
+    </section>
+
+    <h2 class="section-title">📚 Available Learning Platforms</h2>
+
+    <section class="course-grid" id="courseGrid">
+
+        <article class="course-card" data-category="Programming AI Cybersecurity Data Cloud">
+            <div class="course-icon">💻</div>
+            <div class="platform">IBM SkillsBuild</div>
+            <h3>Technology and Professional Skills</h3>
+            <p>Explore AI, Python-related learning, data, cybersecurity, cloud and workplace skills.</p>
+            <span class="category-tag">Multiple Categories</span>
+            <div class="certificate-status">✓ Free learning and eligible digital credentials.</div>
+            <a class="enroll-btn" href="https://skillsbuild.org/" target="_blank" rel="noopener">Explore IBM Courses ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Programming Web Data">
+            <div class="course-icon">🌐</div>
+            <div class="platform">freeCodeCamp</div>
+            <h3>Free Programming Certifications</h3>
+            <p>Learn HTML, CSS, JavaScript, Python, databases and backend development through projects.</p>
+            <span class="category-tag">Programming & Web</span>
+            <div class="certificate-status">✓ Free certifications after completing required projects.</div>
+            <a class="enroll-btn" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener">Start Learning ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Data AI Programming">
+            <div class="course-icon">📊</div>
+            <div class="platform">Kaggle Learn</div>
+            <h3>Data Science and Machine Learning</h3>
+            <p>Learn Python, Pandas, SQL, data visualization and machine learning through practical exercises.</p>
+            <span class="category-tag">Data & AI</span>
+            <div class="certificate-status">✓ Free course-completion certificates.</div>
+            <a class="enroll-btn" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Explore Kaggle ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Cybersecurity Programming Cloud">
+            <div class="course-icon">🔐</div>
+            <div class="platform">Cisco Networking Academy</div>
+            <h3>Networking and Cybersecurity</h3>
+            <p>Explore networking, cybersecurity, Python, Linux and digital technology courses.</p>
+            <span class="category-tag">Cybersecurity</span>
+            <div class="certificate-status">✓ Free learning; badges or completion certificates on eligible courses.</div>
+            <a class="enroll-btn" href="https://www.netacad.com/" target="_blank" rel="noopener">Explore Cisco Courses ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Cloud AI Data Programming">
+            <div class="course-icon">☁️</div>
+            <div class="platform">Microsoft Learn</div>
+            <h3>Microsoft Technology Learning</h3>
+            <p>Learn Azure, AI, Power BI, data, Microsoft tools and cloud technologies.</p>
+            <span class="category-tag">Cloud & AI</span>
+            <div class="certificate-status conditional">ℹ Free learning modules; formal certifications may require paid exams.</div>
+            <a class="enroll-btn" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Start Microsoft Learn ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Marketing Data Business">
+            <div class="course-icon">📈</div>
+            <div class="platform">Google Skillshop</div>
+            <h3>Google Ads and Analytics</h3>
+            <p>Develop skills in Google Ads, Google Analytics and digital marketing tools.</p>
+            <span class="category-tag">Digital Marketing</span>
+            <div class="certificate-status">✓ Free training and eligible Google certifications.</div>
+            <a class="enroll-btn" href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">Explore Google Courses ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Marketing Business">
+            <div class="course-icon">📣</div>
+            <div class="platform">HubSpot Academy</div>
+            <h3>Digital Marketing and Business</h3>
+            <p>Learn content marketing, social media, SEO, sales and customer relationship management.</p>
+            <span class="category-tag">Marketing & Business</span>
+            <div class="certificate-status">✓ Free certifications on eligible courses.</div>
+            <a class="enroll-btn" href="https://academy.hubspot.com/" target="_blank" rel="noopener">Explore HubSpot ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Marketing Business">
+            <div class="course-icon">🔍</div>
+            <div class="platform">Semrush Academy</div>
+            <h3>SEO and Digital Marketing</h3>
+            <p>Learn search engine optimization, content marketing, social media and online marketing.</p>
+            <span class="category-tag">Digital Marketing</span>
+            <div class="certificate-status">✓ Free courses with certificates on eligible courses.</div>
+            <a class="enroll-btn" href="https://www.semrush.com/academy/" target="_blank" rel="noopener">Explore Semrush ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Programming Data AI Business">
+            <div class="course-icon">🎯</div>
+            <div class="platform">Infosys Springboard</div>
+            <h3>Technology and Career Skills</h3>
+            <p>Explore programming, digital skills, professional skills and technology learning paths.</p>
+            <span class="category-tag">Multiple Categories</span>
+            <div class="certificate-status conditional">ℹ Free learning; check individual course certificate conditions.</div>
+            <a class="enroll-btn" href="https://infyspringboard.onwingspan.com/" target="_blank" rel="noopener">Explore Infosys ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Cloud AI Data">
+            <div class="course-icon">☁️</div>
+            <div class="platform">AWS Skill Builder</div>
+            <h3>Amazon Web Services Learning</h3>
+            <p>Learn cloud fundamentals, cloud architecture, AI and AWS technologies.</p>
+            <span class="category-tag">Cloud Computing</span>
+            <div class="certificate-status conditional">ℹ Free learning plans available; AWS certification exams are paid.</div>
+            <a class="enroll-btn" href="https://skillbuilder.aws/" target="_blank" rel="noopener">Explore AWS Courses ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Programming">
+            <div class="course-icon">🐍</div>
+            <div class="platform">Harvard CS50</div>
+            <h3>Introduction to Computer Science</h3>
+            <p>Study computer science, algorithms, programming and problem-solving through Harvard's CS50.</p>
+            <span class="category-tag">Programming</span>
+            <div class="certificate-status conditional">ℹ Free CS50 certificate subject to course requirements; verified edX certificate may cost extra.</div>
+            <a class="enroll-btn" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">Explore CS50 ↗</a>
+        </article>
+
+        <article class="course-card" data-category="Business Programming Data">
+            <div class="course-icon">🎓</div>
+            <div class="platform">SWAYAM</div>
+            <h3>University and Professional Courses</h3>
+            <p>Explore courses from Indian institutions in engineering, computer science, management and more.</p>
+            <span class="category-tag">Education & Career</span>
+            <div class="certificate-status conditional">ℹ Learning is generally free; certificates usually require a paid examination.</div>
+            <a class="enroll-btn" href="https://swayam.gov.in/" target="_blank" rel="noopener">Explore SWAYAM ↗</a>
+        </article>
+
+        <!-- NEW: NPTEL -->
+
+        <article class="course-card" data-category="Programming AI Data Cloud Business">
+            <div class="course-icon">🏛️</div>
+            <div class="platform">NPTEL - IITs and IISc</div>
+            <h3>Engineering and Computer Science Courses</h3>
+            <p>Explore courses in Python, Java, AI, machine learning, cloud computing, mathematics and engineering.</p>
+            <span class="category-tag">Engineering & Technology</span>
+            <div class="certificate-status conditional">
+                ℹ Free learning. Optional certificate exam requires payment.
+            </div>
+            <a class="enroll-btn" href="https://nptel.ac.in/courses" target="_blank" rel="noopener">
+                Explore NPTEL Courses ↗
+            </a>
+        </article>
+
+    </section>
+
+    <div class="no-results" id="noResults">
+        <h3>No courses found</h3>
+        <p>Try another course name or category.</p>
+    </div>
+
+    <div class="info-box">
+        <strong>Important certificate information</strong><br><br>
+        PrepNexa provides links to external learning platforms.
+        Certificates and digital credentials are issued by the respective
+        platforms, not by PrepNexa. Certificate eligibility, assessment
+        requirements and fees can change. Always check the official course
+        page before enrolling.
+    </div>
+
+</main>
+
+<footer>
+    PrepNexa · Discover Skills · Learn Online · Build Your Future
+</footer>
+
+<script>
+const filterButtons = document.querySelectorAll(".filter-btn");
+let selectedCategory = "All";
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+
+        selectedCategory = this.dataset.category;
+        filterCourses();
+    });
+});
+
+function filterCourses() {
+    const search = document.getElementById("courseSearch")
+        .value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll(".course-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const category = card.dataset.category.split(" ");
+        const matchesCategory =
+            selectedCategory === "All" ||
+            category.includes(selectedCategory);
+
+        const matchesSearch =
+            card.innerText.toLowerCase().includes(search);
+
+        if (matchesCategory && matchesSearch) {
+            card.style.display = "flex";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

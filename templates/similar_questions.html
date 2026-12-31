@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similar Questions | PrepNexa</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
+
+    <style>
+        .similar-page {
+            min-height: 100vh;
+            padding: 40px 6%;
+            color: white;
+            background: linear-gradient(135deg, #10132d, #25204b);
+        }
+
+        .similar-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .similar-header h1 {
+            font-size: 36px;
+            color: #c4b5fd;
+        }
+
+        .similar-header p {
+            color: #cbd5e1;
+        }
+
+        .ts-wrapper {
+            width: 65% !important;
+            display: inline-block !important;
+            vertical-align: middle;
+        }
+
+        .ts-wrapper .ts-control {
+            min-height: 55px !important;
+            padding: 15px !important;
+            font-size: 16px !important;
+            border-radius: 10px !important;
+        }
+
+        #findQuestionsBtn {
+            width: 30% !important;
+            min-height: 55px !important;
+            padding: 15px 25px !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+            background: #8955ed !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 10px !important;
+            cursor: pointer !important;
+            vertical-align: middle;
+        }
+
+        #findQuestionsBtn:hover {
+            background: #7040d0 !important;
+        }
+
+        .similar-results {
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .question-card {
+            background: #222747;
+            border: 1px solid #51458a;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .question-card h3 {
+            color: #ddd6fe;
+        }
+
+        .frequency-card {
+            background: linear-gradient(135deg, #174b3c, #1e6650);
+            border: 1px solid #4ade80;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 18px;
+            width: 200px;
+            text-align: center;
+        }
+
+        .frequency-title {
+            color: #bbf7d0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .frequency-number {
+            color: white;
+            font-size: 38px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .frequency-description {
+            color: #dcfce7;
+            font-size: 13px;
+        }
+
+        .frequency-filter {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 18px;
+            background: #222747;
+            border: 1px solid #51458a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .frequency-filter label {
+            color: #ddd6fe;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .frequency-filter select {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #8b5cf6;
+            background: #1e2142;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #results {
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            .ts-wrapper,
+            #findQuestionsBtn {
+                width: 100% !important;
+                margin-bottom: 12px;
+            }
+
+            .frequency-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="similar-page">
+
+    <header class="similar-header">
+        <h1>🔗 Similar Questions</h1>
+        <p>Discover related questions and understand their exam frequency.</p>
+    </header>
+
+    <select id="topicInput">
+        <option value="">Select a topic...</option>
+
+        <optgroup label="Class 10 - Science">
+            <option value="Life Processes">Life Processes</option>
+            <option value="Control and Coordination">Control and Coordination</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Light - Reflection and Refraction">Light - Reflection and Refraction</option>
+            <option value="Chemical Reactions and Equations">Chemical Reactions and Equations</option>
+            <option value="Acids, Bases and Salts">Acids, Bases and Salts</option>
+            <option value="Metals and Non-metals">Metals and Non-metals</option>
+            <option value="Carbon and its Compounds">Carbon and its Compounds</option>
+        </optgroup>
+
+        <optgroup label="Class 10 - Mathematics">
+            <option value="Real Numbers">Real Numbers</option>
+            <option value="Polynomials">Polynomials</option>
+            <option value="Pair of Linear Equations">Pair of Linear Equations</option>
+            <option value="Quadratic Equations">Quadratic Equations</option>
+            <option value="Arithmetic Progressions">Arithmetic Progressions</option>
+            <option value="Triangles">Triangles</option>
+            <option value="Statistics">Statistics</option>
+        </optgroup>
+
+        <optgroup label="PUC - Computer Science">
+            <option value="Python Programming">Python Programming</option>
+            <option value="Database Management System">Database Management System</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="Computer Networks">Computer Networks</option>
+        </optgroup>
+
+        <optgroup label="Engineering - Computer Science">
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Design and Analysis of Algorithms">Design and Analysis of Algorithms</option>
+        </optgroup>
+    </select>
+
+    <button type="button" id="findQuestionsBtn"
+            onclick="findSimilarQuestions()">
+        🔍 Find Similar Questions
+    </button>
+
+    <div class="frequency-filter">
+        <label for="frequencyFilter">Filter by frequency:</label>
+
+        <select id="frequencyFilter" onchange="filterByFrequency()">
+            <option value="all">All frequencies</option>
+            <option value="1">Repeated 1 time</option>
+            <option value="2">Repeated 2 times</option>
+            <option value="3">Repeated 3 times</option>
+            <option value="4">Repeated 4 times</option>
+            <option value="5">Repeated 5 or more times</option>
+        </select>
+    </div>
+
+    <section class="similar-results" id="results">
+        <div class="question-card">
+            <h3>📚 Ready to explore?</h3>
+            <p>Enter a topic to discover related exam questions.</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+async function findSimilarQuestions() {
+
+    const topic = document.getElementById("topicInput").value.trim();
+    const results = document.getElementById("results");
+
+    if (!topic) {
+        alert("Please select a topic!");
+        return;
+    }
+
+    results.innerHTML = `
+        <div class="question-card">
+            <h3>🔍 Analysing questions...</h3>
+            <p>Please wait while PrepNexa searches previous papers.</p>
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch("/api/similar-questions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ topic: topic })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Something went wrong.");
+        }
+
+        if (!data.questions || data.questions.length === 0) {
+
+            results.innerHTML = `
+                <div class="question-card">
+                    <h3>📚 No Questions Found</h3>
+                    <p>${data.message || "No related questions found."}</p>
+                    <p>Uploaded question papers: ${data.total_papers ?? 0}</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        results.innerHTML = `
+            <h2>Results for: ${topic}</h2>
+            <p>Previous papers analysed: ${data.total_papers}</p>
+
+            ${data.questions.map((item, index) => `
+                <div class="question-card question-result-card"
+                     data-frequency="${Number(item.frequency) || 0}">
+
+                    <h3>${index + 1}. ${item.question}</h3>
+
+                    <div class="frequency-card">
+                        <div class="frequency-title">
+                            📊 Question Frequency
+                        </div>
+
+                        <div class="frequency-number">
+                            ${item.frequency}
+                        </div>
+
+                        <div class="frequency-description">
+                            Times repeated in previous papers
+                        </div>
+                    </div>
+
+                </div>
+            `).join("")}
+        `;
+
+        filterByFrequency();
+
+    } catch (error) {
+
+        results.innerHTML = `
+            <div class="question-card">
+                <h3>⚠️ Error</h3>
+                <p>${error.message}</p>
+            </div>
+        `;
+    }
+}
+
+function filterByFrequency() {
+
+    const selectedFrequency =
+        document.getElementById("frequencyFilter").value;
+
+    const questionCards =
+        document.querySelectorAll(".question-result-card");
+
+    questionCards.forEach(card => {
+
+        const frequency = Number(card.dataset.frequency);
+
+        if (selectedFrequency === "all") {
+            card.style.display = "block";
+        }
+        else if (selectedFrequency === "5") {
+            card.style.display =
+                frequency >= 5 ? "block" : "none";
+        }
+        else {
+            card.style.display =
+                frequency === Number(selectedFrequency)
+                    ? "block" : "none";
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    new TomSelect("#topicInput", {
+        create: false,
+        sortField: {
+            field: "text",
+            direction: "asc"
+        },
+        placeholder: "Search or select a topic...",
+        allowEmptyOption: true
+    });
+
+});
+</script>
+
+</body>
+</html>

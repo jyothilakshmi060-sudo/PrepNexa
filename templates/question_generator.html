@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Generator - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+       .generator-layout {
+    display: grid !important;
+    grid-template-columns: 42% 58% !important;
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+}
+
+.generator-panel,
+.results-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+        .generator-panel {
+            position: sticky;
+            top: 20px;
+            padding: 22px;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 15px;
+            background: #171729;
+        }
+
+        .generator-panel h2,
+        .results-panel h2 {
+            margin-top: 0;
+        }
+
+        .pdf-upload input {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px dashed #8b5cf6;
+            border-radius: 9px;
+            color: inherit;
+        }
+
+        .pdf-upload small {
+            display: block;
+            margin-top: 8px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        .results-panel {
+            min-width: 0;
+        }
+
+        .empty-results {
+            padding: 35px 20px;
+            text-align: center;
+            border: 1px dashed rgba(139, 92, 246, 0.4);
+            border-radius: 14px;
+            color: #aaa;
+        }
+
+        .difficulty-section {
+            margin-top: 25px;
+        }
+
+        .difficulty-heading {
+            font-size: 21px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-left: 4px solid #8b5cf6;
+            background: rgba(139, 92, 246, 0.10);
+            border-radius: 8px;
+        }
+
+        .question-item {
+            margin-bottom: 18px;
+            padding: 18px;
+            border: 1px solid rgba(150, 150, 180, 0.2);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .question-badge,
+        .marks-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(139, 92, 246, 0.16);
+            color: #b9a0ff;
+        }
+
+        .marks-badge {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+        }
+
+        .question-item h3 {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 10px 0 15px;
+        }
+
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .mcq-option {
+            width: 100%;
+            padding: 11px 13px;
+            text-align: left;
+            border: 1px solid rgba(150, 150, 180, 0.3);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.04);
+            color: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .mcq-option:hover:not(:disabled) {
+            border-color: #9b7aff;
+        }
+
+        .mcq-option.correct {
+            background: rgba(34, 197, 94, 0.18);
+            border: 2px solid #22c55e;
+            color: #4ade80;
+        }
+
+        .mcq-option.incorrect {
+            background: rgba(239, 68, 68, 0.18);
+            border: 2px solid #ef4444;
+            color: #f87171;
+        }
+
+        .mcq-option:disabled {
+            opacity: 1;
+            cursor: default;
+        }
+
+        .mcq-feedback {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, 0.08);
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .mcq-feedback.correct-text {
+            color: #4ade80;
+        }
+
+        .mcq-feedback.incorrect-text {
+            color: #f87171;
+        }
+
+        .answer-section {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 9px;
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .answer-section summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #b9a0ff;
+        }
+
+        .answer-content {
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        .answer-content li {
+            margin-bottom: 7px;
+        }
+
+        @media (max-width: 850px) {
+            .generator-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .generator-panel {
+                position: relative;
+                top: auto;
+            }
+        }
+        /* Make the question generator page slightly wider */
+.result-container {
+    max-width: 1320px !important;
+    width: calc(100% - 60px) !important;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.generator-layout {
+    width: 100% !important;
+    grid-template-columns: 42% 58% !important;
+    gap: 24px;
+}
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+</head>
+
+<body class="material-analysis-page">
+
+    <nav class="result-navbar">
+        <a href="/dashboard" class="result-logo">
+            🎓 Prep<span>Nexa</span>
+        </a>
+        <a href="/dashboard" class="dashboard-link">⌂ Dashboard</a>
+    </nav>
+
+    <main class="result-container">
+
+        <section class="result-hero question-generator-hero">
+            <div class="hero-art hero-art-left">📝</div>
+
+            <div class="hero-content">
+                <div class="hero-badge">✨ SMART LEARNING TOOL</div>
+                <h1>Question <span>Generator</span></h1>
+                <p>Generate questions and practise at your own pace.</p>
+            </div>
+
+            <div class="hero-art hero-art-right">🎯</div>
+        </section>
+
+        <div class="generator-layout">
+
+            <!-- LEFT PANEL: GENERATE QUESTIONS -->
+            <section class="generator-panel">
+
+                <h2>Generate Questions</h2>
+                <p>Select your topic and question type.</p>
+
+                {% if error %}
+                    <div class="no-topics">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST"
+                      action="/question-generator"
+                      enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="topic">Select Topic</label>
+
+                        <select id="topic" name="topic_number" required>
+                            <option value="">-- Select a Topic --</option>
+
+                            {% for topic in topics %}
+                                <option value="{{ topic.number }}"
+                                    {% if selected_topic|string == topic.number|string %}selected{% endif %}>
+                                    {{ topic.title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="question_type">Question Type</label>
+
+                        <select id="question_type" name="question_type">
+                            <option value="All"
+                                {% if question_type == "All" %}selected{% endif %}>
+                                All Types
+                            </option>
+
+                            <option value="MCQ"
+                                {% if question_type == "MCQ" %}selected{% endif %}>
+                                Multiple Choice Questions
+                            </option>
+
+                            <option value="Short Answer"
+                                {% if question_type == "Short Answer" %}selected{% endif %}>
+                                Short Answer
+                            </option>
+
+                            <option value="Long Answer"
+                                {% if question_type == "Long Answer" %}selected{% endif %}>
+                                Long Answer
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group pdf-upload">
+                        <label for="question_pdf">
+                            📄 Upload PDF (Optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="question_pdf"
+                            name="question_pdf"
+                            accept=".pdf,application/pdf"
+                        >
+
+                        <small>
+                            Upload a textbook PDF to generate questions
+                            from its content. Leave empty to use built-in topics.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="analyze-button">
+                        ✨ Generate Questions
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- RIGHT PANEL: GENERATED QUESTIONS -->
+            <section class="text-preview-card results-panel">
+
+                <div class="preview-header">
+                    <div>
+                        <h2>Generated Questions</h2>
+                        <p>Your practice questions will appear here.</p>
+                    </div>
+                </div>
+
+                {% if questions %}
+
+                    {% for difficulty in ["Easy", "Medium", "Hard"] %}
+
+                        {% set difficulty_questions = questions
+                            | selectattr("difficulty", "equalto", difficulty)
+                            | list %}
+
+                        {% if difficulty_questions %}
+
+                            <div class="difficulty-section">
+
+                                <h2 class="difficulty-heading">
+                                    {{ difficulty }} Level
+                                </h2>
+
+                                {% for question in difficulty_questions %}
+
+                                    <div class="question-item">
+
+                                        <div class="question-meta">
+                                            <span class="question-badge">
+                                                {{ question.question_type }}
+                                            </span>
+
+                                            <span class="marks-badge">
+                                                {{ question.marks }} Mark{% if question.marks != 1 %}s{% endif %}
+                                            </span>
+                                        </div>
+
+                                        <h3>
+                                            {{ loop.index }}. {{ question.question }}
+                                        </h3>
+
+                                        {% if question.question_type == "MCQ" %}
+
+                                            <div class="mcq-options"
+                                                 data-correct="{{ question.correct_option }}">
+
+                                                {% for option in question.options %}
+                                                    <button type="button"
+                                                            class="mcq-option"
+                                                            data-option="{{ option.label }}">
+                                                        <strong>{{ option.label }}.</strong>
+                                                        {{ option.text }}
+                                                    </button>
+                                                {% endfor %}
+
+                                            </div>
+
+                                            <div class="mcq-feedback"
+                                                 aria-live="polite"></div>
+
+                                        {% else %}
+
+                                            <details class="answer-section">
+                                                <summary>📖 Show Answer</summary>
+
+                                                <div class="answer-content">
+                                                    <p>
+                                                        <strong>Answer:</strong>
+                                                        {{ question.answer }}
+                                                    </p>
+
+                                                    {% if question.key_points %}
+                                                        <strong>Important Key Points:</strong>
+
+                                                        <ul>
+                                                            {% for point in question.key_points %}
+                                                                <li>{{ point }}</li>
+                                                            {% endfor %}
+                                                        </ul>
+                                                    {% endif %}
+                                                </div>
+                                            </details>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-results">
+                        <div style="font-size: 42px;">📚</div>
+                        <h3>No Questions Generated Yet</h3>
+                        <p>
+                            Select a topic on the left and click
+                            Generate Questions to see your practice questions here.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+        <div class="result-buttons">
+            <a href="/dashboard" class="back-dashboard-button">
+                ⌂ Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        document.querySelectorAll(".mcq-options").forEach(group => {
+
+            const buttons = group.querySelectorAll(".mcq-option");
+            const correctAnswer = group.dataset.correct;
+            const feedback = group.parentElement.querySelector(".mcq-feedback");
+
+            buttons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    if (group.dataset.answered === "true") {
+                        return;
+                    }
+
+                    group.dataset.answered = "true";
+
+                    const selectedOption = this.dataset.option;
+
+                    buttons.forEach(optionButton => {
+
+                        optionButton.disabled = true;
+
+                        if (optionButton.dataset.option === correctAnswer) {
+                            optionButton.classList.add("correct");
+                        }
+
+                    });
+
+                    if (selectedOption === correctAnswer) {
+
+                        feedback.textContent =
+                            "✓ Correct Answer! Well done!";
+
+                        feedback.className =
+                            "mcq-feedback correct-text";
+
+                    } else {
+
+                        this.classList.add("incorrect");
+
+                        feedback.textContent =
+                            "✗ Incorrect! The correct answer is " +
+                            correctAnswer + ".";
+
+                        feedback.className =
+                            "mcq-feedback incorrect-text";
+
+                    }
+
+                });
+
+            });
+
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+
+    new TomSelect("#topic", {
+        create: false,
+        searchField: ["text"],
+        placeholder: "Type or select a topic...",
+        allowEmptyOption: true
+    });
+
+    new TomSelect("#question_type", {
+        create: false,
+        searchField: ["text"],
+        placeholder: "Type or select question type...",
+        allowEmptyOption: true
+    });
+
+});
+    </script>
+
+</body>
+</html>

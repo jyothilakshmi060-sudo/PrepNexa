@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+
+# Flask instance files
+instance/
+
+# Temporary files
+*.tmp
+*.log
+# PrepNexa generated study data
+data/current_material.txt
+data/page_texts.json
+data/diagrams.json
+data/prepnexa.db
+
+# Uploaded student files
+uploads/*

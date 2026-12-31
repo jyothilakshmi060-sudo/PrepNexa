@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepNexa | Smart Exam Preparation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1020;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #11182b;
+            border-bottom: 1px solid #293451;
+            padding: 18px 6%;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #c4b5fd;
+        }
+
+        .nav-button,
+        .primary-button {
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+            color: white;
+            padding: 13px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover,
+        .primary-button:hover {
+            background: linear-gradient(135deg, #6d28d9, #4f46e5);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: linear-gradient(135deg, #0b1020, #171b3a);
+            padding: 85px 7%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 55px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            line-height: 1.15;
+            margin: 28px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #25234a;
+            border: 1px solid #55439a;
+            color: #c4b5fd;
+            padding: 10px 17px;
+            border-radius: 25px;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero-content p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 18px;
+            max-width: 650px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            color: #c4b5fd;
+            border: 1px solid #8064c9;
+            background: #1b1b39;
+            padding: 13px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+        }
+
+        .secondary-button:hover {
+            background: #302653;
+        }
+
+        /* SMART STUDY COMPANION */
+
+        .companion-card {
+            width: 440px;
+            flex-shrink: 0;
+            padding: 35px;
+            background: linear-gradient(145deg, #1b2340, #252044);
+            border: 1px solid #4c4380;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .companion-icon {
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .companion-card h2 {
+            color: #ddd6fe;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .companion-card > p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .companion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .companion-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 15px;
+            background: #292d4b;
+            border: 1px solid #414568;
+            border-radius: 10px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .companion-item:hover {
+            background: #39365f;
+            transform: translateY(-2px);
+        }
+
+        .companion-item strong {
+            margin-left: auto;
+            color: #a78bfa;
+            font-size: 17px;
+        }
+
+        /* FEATURES SECTION */
+
+        .features {
+            background: #0f172a;
+            padding: 75px 7%;
+            color: white;
+        }
+
+        .features h2,
+        .how-it-works h2,
+        .about h2 {
+            color: #c4b5fd;
+            text-align: center;
+        }
+
+        .section-text {
+            color: #aab5ca;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #1b2540, #20203f);
+            border: 1px solid #3e4568;
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #9b7bea;
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
+        }
+
+        .feature-card h3 {
+            color: #ddd6fe;
+        }
+
+        .feature-card p {
+            color: #bdc7d9;
+            line-height: 1.7;
+        }
+
+        .feature-card-link {
+            text-decoration: none;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+        }
+
+        .feature-action {
+            color: #a78bfa;
+            font-weight: bold;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-it-works {
+            background: #11182b;
+            padding: 75px 7%;
+            color: white;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            background: #1d2540;
+            border: 1px solid #3d4568;
+            border-radius: 13px;
+            padding: 25px;
+            color: white;
+        }
+
+        .step-card span {
+            color: #a78bfa;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            color: #ddd6fe;
+        }
+
+        .step-card p {
+            color: #bdc7d9;
+            line-height: 1.6;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #0f172a;
+            padding: 70px 10%;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        .about p {
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+
+        .prep-footer {
+            background: #090e1c;
+            border-top: 1px solid #293451;
+            padding: 35px 7%;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .prep-footer p {
+            color: #cbd5e1;
+        }
+
+        .prep-footer .logo {
+            margin-bottom: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+            .hero {
+                gap: 30px;
+                padding: 65px 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .companion-card {
+                width: 390px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 55px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .companion-card {
+                width: 100%;
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Prep<span>Nexa</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+
+        <a href="/education" class="nav-button">
+            Get Started →
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🎓 Smart Exam Preparation Platform
+            </div>
+
+            <h1>
+                Prepare Smarter.
+                <span>Score Better.</span>
+            </h1>
+
+            <p>
+                Upload your textbooks, syllabus and study materials.
+                Discover important topics, practise exam questions,
+                prepare answers and revise with PrepNexa.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/education" class="primary-button">
+                    Start Learning →
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SMART STUDY COMPANION -->
+
+        <div class="companion-card">
+
+            <div class="companion-icon">📚</div>
+
+            <h2>Your Smart Study Companion</h2>
+
+            <p>Your study journey, organised in one place.</p>
+
+            <div class="companion-list">
+
+                <a href="/study-material" class="companion-item">
+                    <span>📖</span>
+                    <span>Study Materials</span>
+                    <strong>01</strong>
+                </a>
+
+                <a href="/question-generator" class="companion-item">
+                    <span>❓</span>
+                    <span>Question Generator</span>
+                    <strong>02</strong>
+                </a>
+
+                <a href="/answer-evaluation" class="companion-item">
+                    <span>✍️</span>
+                    <span>Answer Evaluation</span>
+                    <strong>03</strong>
+                </a>
+
+                <a href="/diagram-learning" class="companion-item">
+                    <span>🔬</span>
+                    <span>Diagram Learning</span>
+                    <strong>04</strong>
+                </a>
+
+                <a href="/mind-map" class="companion-item">
+                    <span>🧠</span>
+                    <span>Mind Maps</span>
+                    <strong>05</strong>
+                </a>
+
+                <a href="/formula-library" class="companion-item">
+                    <span>🧮</span>
+                    <span>Formula Library</span>
+                    <strong>06</strong>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORE PREPNEXA FEATURES -->
+
+    <section id="features" class="features">
+
+        <h2>Explore PrepNexa Features</h2>
+
+        <p class="section-text">
+            Choose a learning tool to make your exam preparation
+            easier, more organised and more effective.
+        </p>
+
+        <div class="feature-grid">
+
+            <!-- 1. Study Materials -->
+
+            <a href="/study-material" class="feature-card feature-card-link">
+
+                <div class="feature-icon">📖</div>
+
+                <h3>Study Materials</h3>
+
+                <p>
+                    Upload your textbooks and study materials for analysis.
+                </p>
+
+                <span class="feature-action">Explore Materials →</span>
+
+            </a>
+
+
+            <!-- 2. Question Generator -->
+
+            <a href="/question-generator" class="feature-card feature-card-link">
+
+                <div class="feature-icon">📝</div>
+
+                <h3>Question Generator</h3>
+
+                <p>
+                    Practise with questions based on your selected topics.
+                </p>
+
+                <span class="feature-action">Generate Questions →</span>
+
+            </a>
+
+
+            <!-- 3. Answer Evaluation -->
+
+            <a href="/answer-evaluation" class="feature-card feature-card-link">
+
+                <div class="feature-icon">✍️</div>
+
+                <h3>Answer Evaluation</h3>
+
+                <p>
+                    Review your answers and identify important
+                    points to improve.
+                </p>
+
+                <span class="feature-action">Check My Answer →</span>
+
+            </a>
+
+
+            <!-- 4. Diagram Learning -->
+
+            <a href="/diagram-learning" class="feature-card feature-card-link">
+
+                <div class="feature-icon">🔬</div>
+
+                <h3>Diagram Learning</h3>
+
+                <p>
+                    Understand diagrams, labels and drawing steps.
+                </p>
+
+                <span class="feature-action">Explore Diagrams →</span>
+
+            </a>
+
+
+            <!-- 5. Mind Maps -->
+
+            <a href="/mind-map" class="feature-card feature-card-link">
+
+                <div class="feature-icon">🧠</div>
+
+                <h3>Mind Maps</h3>
+
+                <p>
+                    Connect important topics through visual mind maps.
+                </p>
+
+                <span class="feature-action">Create Mind Map →</span>
+
+            </a>
+
+
+            <!-- 6. Formula Library -->
+
+            <a href="/formula-library" class="feature-card feature-card-link">
+
+                <div class="feature-icon">🧮</div>
+
+                <h3>Formula Library</h3>
+
+                <p>
+                    Explore important formulas with explanations,
+                    symbol meanings and solved examples.
+                </p>
+
+                <span class="feature-action">Explore Formulas →</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works">
+
+        <h2>How PrepNexa Works</h2>
+
+        <p class="section-text">
+            Follow a simple path from study material to exam revision.
+        </p>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <span>01</span>
+                <h3>Choose Education</h3>
+                <p>Select your institution, course, semester and subject.</p>
+            </div>
+
+            <div class="step-card">
+                <span>02</span>
+                <h3>Upload Material</h3>
+                <p>Upload your textbook or other study material.</p>
+            </div>
+
+            <div class="step-card">
+                <span>03</span>
+                <h3>Study Topics</h3>
+                <p>Explore extracted topics, questions and answers.</p>
+            </div>
+
+            <div class="step-card">
+                <span>04</span>
+                <h3>Revise</h3>
+                <p>Use key points and revision summaries to prepare.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about" class="about">
+
+        <h2>About PrepNexa</h2>
+
+        <p>
+            PrepNexa is an exam preparation platform designed
+            to help students study using their current syllabus,
+            textbooks and learning materials. It brings topic
+            extraction, question preparation and revision tools
+            together in one place.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="prep-footer">
+
+        <div class="logo">
+            Prep<span>Nexa</span>
+        </div>
+
+        <p>
+            Study smarter. Prepare better. Move forward.
+        </p>
+
+        <span>© 2026 PrepNexa</span>
+
+    </footer>
+
+</body>
+</html>

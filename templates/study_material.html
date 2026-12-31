@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Material | PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="study-material-body">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            🎓 Prep<span>Nexa</span>
+        </div>
+
+        <a href="/dashboard" class="nav-button">
+            ▦ Dashboard
+        </a>
+    </nav>
+
+    <!-- Main Section -->
+    <section class="education-section">
+
+        <!-- Decorative Elements -->
+        <div class="study-decoration decoration-one">✦</div>
+        <div class="study-decoration decoration-two">📖</div>
+        <div class="study-decoration decoration-three">💡</div>
+        <div class="study-decoration decoration-four">🎓</div>
+        <div class="study-decoration decoration-five">✧</div>
+
+        <div class="education-container study-material-container">
+
+            <!-- Badge -->
+            <div class="badge">
+                📚 &nbsp; Study Material
+            </div>
+
+            <!-- Heading -->
+            <h1>
+                Add Your <span>Study Material</span>
+            </h1>
+
+            <p class="section-text">
+                Upload your syllabus, textbooks, notes or previous
+                question papers. Let PrepNexa organize your learning
+                materials intelligently.
+            </p>
+
+            <div class="study-divider">
+                <span></span>
+                🎓
+                <span></span>
+            </div>
+
+            <!-- Error Message -->
+            {% if error_message %}
+            <div class="study-error">
+                <strong>⚠️ Duplicate Material</strong>
+                <p>{{ error_message }}</p>
+
+                <a href="/study-material" class="nav-button">
+                    Try Another Upload
+                </a>
+            </div>
+            {% endif %}
+
+            <!-- Upload Form -->
+            <form action="/study-material"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="material_type">
+                        📚 &nbsp; Material Type
+                    </label>
+
+                    <select id="material_type"
+                            name="material_type"
+                            required>
+
+                        <option value="">Select Material Type</option>
+                        <option value="Syllabus">Syllabus</option>
+                        <option value="Textbook">Textbook</option>
+                        <option value="Notes">Notes</option>
+                        <option value="Question Paper">
+                            Previous Question Paper
+                        </option>
+                        <option value="Other">
+                            Other Study Material
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="board">
+                        🏛️ &nbsp; Board / Institution
+                    </label>
+
+                    <select id="board"
+                            name="board"
+                            required>
+
+                        <option value="">
+                            Select Board / Institution
+                        </option>
+
+                        <option value="CBSE">CBSE</option>
+                        <option value="ICSE">ICSE</option>
+                        <option value="Karnataka State Board">
+                            Karnataka State Board
+                        </option>
+                        <option value="Other State Board">
+                            Other State Board
+                        </option>
+                        <option value="PUC">PUC</option>
+                        <option value="University / College">
+                            University / College
+                        </option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="class_level">
+                        🎓 &nbsp; Class / Year / Semester
+                    </label>
+
+                    <input type="text"
+                           id="class_level"
+                           name="class_level"
+                           placeholder="Example: Class 10, 2nd PUC, Semester 3"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">
+                        📘 &nbsp; Subject
+                    </label>
+
+                    <input type="text"
+                           id="subject"
+                           name="subject"
+                           placeholder="Example: Science"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="academic_year">
+                        📅 &nbsp; Academic Year
+                    </label>
+
+                    <input type="text"
+                           id="academic_year"
+                           name="academic_year"
+                           placeholder="Example: 2026-27"
+                           required>
+                </div>
+
+                <!-- File Upload -->
+                <div class="form-group">
+                    <label for="material_file">
+                        📂 &nbsp; Upload File
+                    </label>
+
+                    <div class="study-upload-area">
+
+                        <div class="upload-icon">
+                            ☁️
+                        </div>
+
+                        <p class="upload-main-text">
+                            Click to upload your file
+                        </p>
+
+                        <p class="upload-sub-text">
+                            PDF, DOC, DOCX, TXT
+                        </p>
+
+                        <input type="file"
+                               id="material_file"
+                               name="material_file"
+                               accept=".pdf,.doc,.docx,.txt"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="primary-button">
+                    ✨ &nbsp; Add Study Material &nbsp; →
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+</body>
+</html>

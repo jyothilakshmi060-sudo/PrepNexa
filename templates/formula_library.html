@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula Library | PrepNexa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .formula-page {
+            min-height: 100vh;
+            padding: 35px 6%;
+            color: #f5f3ff;
+            background: linear-gradient(135deg, #090d20, #17112f, #101b35);
+        }
+
+        .formula-header {
+            padding: 35px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #5429a8, #29245f, #173b69);
+            margin-bottom: 30px;
+        }
+
+        .formula-header h1 {
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .formula-header p {
+            color: #e0d9ff;
+            margin: 0;
+        }
+
+        .formula-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .formula-filters input,
+        .formula-filters select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #49416f;
+            background: #171a35;
+            color: white;
+            outline: none;
+        }
+
+        .formula-filters input:focus,
+        .formula-filters select:focus {
+            border-color: #a78bfa;
+        }
+
+        .formula-count {
+            color: #c4b5fd;
+            margin-bottom: 20px;
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .formula-card {
+            padding: 22px;
+            border: 1px solid #39345f;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #1c2040, #17172f);
+            transition: 0.3s;
+        }
+
+        .formula-card:hover {
+            transform: translateY(-5px);
+            border-color: #a78bfa;
+            box-shadow: 0 10px 30px #7545cc30;
+        }
+
+        .formula-tag {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #49317d;
+            color: #e9ddff;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .formula-card h3 {
+            margin: 5px 0 14px;
+            color: #ffffff;
+        }
+
+        .formula-equation {
+            padding: 17px;
+            margin: 12px 0;
+            text-align: center;
+            border-radius: 12px;
+            background: #11152c;
+            color: #c4b5fd;
+            font-size: 23px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .formula-card p {
+            color: #cbd0e6;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .formula-card strong {
+            color: #ddd6fe;
+        }
+
+        .formula-card button {
+            margin-top: 10px;
+            padding: 9px 15px;
+            border: none;
+            border-radius: 9px;
+            background: #7045c5;
+            color: white;
+            cursor: pointer;
+        }
+
+        .formula-card button:hover {
+            background: #8b5cf6;
+        }
+
+        .no-formulas {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            color: #cbd0e6;
+            background: #191b36;
+            border-radius: 15px;
+        }
+
+        .back-dashboard {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #c4b5fd;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .formula-page {
+                padding: 20px 4%;
+            }
+
+            .formula-header {
+                padding: 25px;
+            }
+
+            .formula-header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="formula-page">
+
+    <a href="/dashboard" class="back-dashboard">← Back to Dashboard</a>
+
+    <div class="formula-header">
+        <h1>📚 Formula Library</h1>
+        <p>Your formula hub — explore important formulas, understand symbols and practise with examples.</p>
+    </div>
+
+    <div class="formula-filters">
+        <select id="boardFilter">
+    <option value="all">All Boards / Institutions</option>
+    <option value="cbse">CBSE</option>
+    <option value="icse">ICSE</option>
+    <option value="state">State Board</option>
+    <option value="pu-karnataka">Karnataka PUC</option>
+    <option value="vtu">VTU</option>
+    <option value="other">Other University</option>
+</select>
+        <select id="levelFilter">
+            <option value="all">All Education Levels</option>
+            <option value="school">School</option>
+            <option value="pu">PU College</option>
+            <option value="engineering">Engineering</option>
+        </select>
+
+        <select id="subjectFilter">
+            <option value="all">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Engineering Mathematics">Engineering Mathematics</option>
+        </select>
+        <select id="classFilter">
+    <option value="all">All Classes / Semesters</option>
+    <option value="8">Class 8</option>
+    <option value="9">Class 9</option>
+    <option value="10">Class 10</option>
+    <option value="1puc">1st PUC</option>
+    <option value="2puc">2nd PUC</option>
+    <option value="1">Semester 1</option>
+    <option value="2">Semester 2</option>
+    <option value="3">Semester 3</option>
+    <option value="4">Semester 4</option>
+    <option value="5">Semester 5</option>
+    <option value="6">Semester 6</option>
+    <option value="7">Semester 7</option>
+    <option value="8">Semester 8</option>
+</select>
+
+        <input type="text" id="searchInput"
+               placeholder="🔍 Search formula or topic...">
+               <select id="chapterFilter">
+    <option value="all">All Chapters</option>
+</select>
+    </div>
+
+    <p class="formula-count" id="formulaCount"></p>
+
+    <div class="formula-grid" id="formulaGrid">
+
+        <!-- SCHOOL MATHEMATICS -->
+        <div class="formula-card" data-level="school" data-subject="Mathematics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Mathematics</span>
+            <h3>Area of Rectangle</h3>
+            <div class="formula-equation">A = l × b</div>
+            <p><strong>Explanation:</strong> Area is the space covered by a rectangle.</p>
+            <p><strong>Symbols:</strong> l = length, b = breadth.</p>
+            <p><strong>Example:</strong> If length = 5 cm and breadth = 3 cm, area = 5 × 3 = 15 cm².</p>
+            <button onclick="copyFormula('A = l × b')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Mathematics">
+            <span class="formula-tag">School • Mathematics</span>
+            <h3>Area of Triangle</h3>
+            <div class="formula-equation">A = ½ × b × h</div>
+            <p><strong>Explanation:</strong> Calculates the area of a triangle.</p>
+            <p><strong>Symbols:</strong> b = base, h = perpendicular height.</p>
+            <p><strong>Example:</strong> Base = 8 cm, height = 4 cm. Area = ½ × 8 × 4 = 16 cm².</p>
+            <button onclick="copyFormula('A = ½ × b × h')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Mathematics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Mathematics</span>
+            <h3>Pythagorean Theorem</h3>
+            <div class="formula-equation">a² + b² = c²</div>
+            <p><strong>Explanation:</strong> Relates the sides of a right-angled triangle.</p>
+            <p><strong>Symbols:</strong> a and b = shorter sides, c = hypotenuse.</p>
+            <p><strong>Example:</strong> If a = 3 and b = 4, then c² = 9 + 16 = 25, so c = 5.</p>
+            <button onclick="copyFormula('a² + b² = c²')">Copy Formula</button>
+        </div>
+
+        <!-- SCHOOL PHYSICS -->
+        <div class="formula-card" data-level="school" data-subject="Physics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Physics</span>
+            <h3>First Equation of Motion</h3>
+            <div class="formula-equation">v = u + at</div>
+            <p><strong>Explanation:</strong> Finds final velocity for constant acceleration.</p>
+            <p><strong>Symbols:</strong> u = initial velocity, v = final velocity, a = acceleration, t = time.</p>
+            <p><strong>Example:</strong> u = 2 m/s, a = 3 m/s², t = 2 s. v = 2 + 3 × 2 = 8 m/s.</p>
+            <button onclick="copyFormula('v = u + at')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Physics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Physics</span>
+            <h3>Force</h3>
+            <div class="formula-equation">F = m × a</div>
+            <p><strong>Explanation:</strong> Newton's second law of motion.</p>
+            <p><strong>Symbols:</strong> F = force, m = mass, a = acceleration.</p>
+            <p><strong>Example:</strong> Mass = 4 kg and acceleration = 2 m/s². Force = 4 × 2 = 8 N.</p>
+            <button onclick="copyFormula('F = m × a')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Physics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Physics</span>
+            <h3>Ohm's Law</h3>
+            <div class="formula-equation">V = I × R</div>
+            <p><strong>Explanation:</strong> Relates voltage, current and resistance for an ohmic conductor under constant physical conditions.</p>
+            <p><strong>Symbols:</strong> V = voltage, I = current, R = resistance.</p>
+            <p><strong>Example:</strong> Current = 2 A and resistance = 5 Ω. Voltage = 2 × 5 = 10 V.</p>
+            <button onclick="copyFormula('V = I × R')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Physics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Physics</span>
+            <h3>Electric Power</h3>
+            <div class="formula-equation">P = V × I</div>
+            <p><strong>Explanation:</strong> Calculates electrical power.</p>
+            <p><strong>Symbols:</strong> P = power, V = voltage, I = current.</p>
+            <p><strong>Example:</strong> Voltage = 12 V and current = 2 A. Power = 24 W.</p>
+            <button onclick="copyFormula('P = V × I')">Copy Formula</button>
+        </div>
+
+        <!-- CHEMISTRY -->
+        <div class="formula-card" data-level="school" data-subject="Chemistry" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Chemistry</span>
+            <h3>Number of Moles</h3>
+            <div class="formula-equation">n = m / M</div>
+            <p><strong>Explanation:</strong> Calculates the amount of substance in moles.</p>
+            <p><strong>Symbols:</strong> n = moles, m = mass, M = molar mass.</p>
+            <p><strong>Example:</strong> Mass = 18 g and molar mass = 18 g/mol. n = 18 / 18 = 1 mol.</p>
+            <button onclick="copyFormula('n = m / M')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Chemistry" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Chemistry</span>
+            <h3>Density</h3>
+            <div class="formula-equation">ρ = m / V</div>
+            <p><strong>Explanation:</strong> Density is mass per unit volume.</p>
+            <p><strong>Symbols:</strong> ρ = density, m = mass, V = volume.</p>
+            <p><strong>Example:</strong> Mass = 20 g and volume = 5 cm³. Density = 4 g/cm³.</p>
+            <button onclick="copyFormula('ρ = m / V')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="school" data-subject="Chemistry" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">School • Chemistry</span>
+            <h3>Molar Concentration</h3>
+            <div class="formula-equation">C = n / V</div>
+            <p><strong>Explanation:</strong> Calculates molar concentration of a solution.</p>
+            <p><strong>Symbols:</strong> C = concentration, n = amount in moles, V = solution volume in litres.</p>
+            <p><strong>Example:</strong> 2 mol in 1 L gives a concentration of 2 mol/L.</p>
+            <button onclick="copyFormula('C = n / V')">Copy Formula</button>
+        </div>
+
+        <!-- PU MATHEMATICS -->
+        <div class="formula-card" data-level="pu" data-subject="Mathematics" data-board="pu-karnataka" data-class="1puc" data-chapter="all">
+            <span class="formula-tag">PU College • Mathematics</span>
+            <h3>Quadratic Formula</h3>
+            <div class="formula-equation">x = (-b ± √(b² - 4ac)) / 2a</div>
+            <p><strong>Explanation:</strong> Finds roots of ax² + bx + c = 0, where a ≠ 0.</p>
+            <p><strong>Symbols:</strong> a, b and c = coefficients of the quadratic equation.</p>
+            <p><strong>Example:</strong> For x² - 5x + 6 = 0, the roots are 2 and 3.</p>
+            <button onclick="copyFormula('x = (-b ± √(b² - 4ac)) / 2a')">Copy Formula</button>
+        </div>
+
+       <div class="formula-card" data-level="pu" data-subject="Mathematics" data-board="pu-karnataka" data-class="1puc" data-chapter="all">
+            <span class="formula-tag">PU College • Mathematics</span>
+            <h3>Arithmetic Progression</h3>
+            <div class="formula-equation">aₙ = a + (n - 1)d</div>
+            <p><strong>Explanation:</strong> Finds the nth term of an arithmetic progression.</p>
+            <p><strong>Symbols:</strong> a = first term, d = common difference, n = term number.</p>
+            <p><strong>Example:</strong> For 2, 5, 8, ... the 4th term is 2 + 3 × 3 = 11.</p>
+            <button onclick="copyFormula('aₙ = a + (n - 1)d')">Copy Formula</button>
+        </div>
+
+<div class="formula-card" data-level="pu" data-subject="Physics" data-board="pu-karnataka" data-class="1puc" data-chapter="all">
+            <span class="formula-tag">PU College • Physics</span>
+            <h3>Kinetic Energy</h3>
+            <div class="formula-equation">KE = ½mv²</div>
+            <p><strong>Explanation:</strong> Energy possessed by a moving body.</p>
+            <p><strong>Symbols:</strong> m = mass, v = speed.</p>
+            <p><strong>Example:</strong> Mass = 2 kg and speed = 3 m/s. KE = ½ × 2 × 9 = 9 J.</p>
+            <button onclick="copyFormula('KE = ½mv²')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="pu" data-subject="Chemistry" data-board="pu-karnataka" data-class="1puc" data-chapter="all">
+            <span class="formula-tag">PU College • Chemistry</span>
+            <h3>Ideal Gas Equation</h3>
+            <div class="formula-equation">PV = nRT</div>
+            <p><strong>Explanation:</strong> Relates pressure, volume, temperature and amount of an ideal gas.</p>
+            <p><strong>Symbols:</strong> P = pressure, V = volume, n = moles, R = gas constant, T = absolute temperature.</p>
+            <p><strong>Example:</strong> For 1 mol at 300 K and 1 atm, V ≈ 24.6 L using R = 0.0821 L·atm/(mol·K).</p>
+            <button onclick="copyFormula('PV = nRT')">Copy Formula</button>
+        </div>
+
+        <!-- ENGINEERING -->
+        <div class="formula-card" data-level="engineering" data-subject="Engineering Mathematics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">Engineering • Mathematics</span>
+            <h3>Differentiation</h3>
+            <div class="formula-equation">d(xⁿ)/dx = nxⁿ⁻¹</div>
+            <p><strong>Explanation:</strong> Power rule for differentiation.</p>
+            <p><strong>Symbols:</strong> n = constant power, x = variable.</p>
+            <p><strong>Example:</strong> If y = x³, then dy/dx = 3x².</p>
+            <button onclick="copyFormula('d(xⁿ)/dx = nxⁿ⁻¹')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="engineering" data-subject="Engineering Mathematics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">Engineering • Mathematics</span>
+            <h3>Integration</h3>
+            <div class="formula-equation">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</div>
+            <p><strong>Explanation:</strong> Power rule for integration, where n ≠ -1.</p>
+            <p><strong>Symbols:</strong> n = power, C = constant of integration.</p>
+            <p><strong>Example:</strong> ∫x² dx = x³/3 + C.</p>
+            <button onclick="copyFormula('∫xⁿ dx = xⁿ⁺¹/(n+1) + C')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="engineering" data-subject="Physics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">Engineering • Physics</span>
+            <h3>Work Done</h3>
+            <div class="formula-equation">W = F × s</div>
+            <p><strong>Explanation:</strong> Work done by a constant force along the direction of displacement.</p>
+            <p><strong>Symbols:</strong> W = work, F = force, s = displacement.</p>
+            <p><strong>Example:</strong> Force = 10 N and displacement = 3 m. Work = 30 J.</p>
+            <button onclick="copyFormula('W = F × s')">Copy Formula</button>
+        </div>
+
+        <div class="formula-card" data-level="engineering" data-subject="Engineering Mathematics" data-board="all" data-class="all" data-chapter="all">
+            <span class="formula-tag">Engineering • Mathematics</span>
+            <h3>Matrix Determinant (2 × 2)</h3>
+            <div class="formula-equation">|A| = ad - bc</div>
+            <p><strong>Explanation:</strong> Finds the determinant of a 2 × 2 matrix.</p>
+            <p><strong>Symbols:</strong> For A = [[a, b], [c, d]], a, b, c and d are matrix elements.</p>
+            <p><strong>Example:</strong> For [[2, 3], [1, 4]], determinant = 2 × 4 - 3 × 1 = 5.</p>
+            <button onclick="copyFormula('|A| = ad - bc')">Copy Formula</button>
+        </div>
+
+    </div>
+
+    <div class="no-formulas" id="noFormulas">
+        No formulas found. Try another search or filter.
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const boardFilter = document.getElementById("boardFilter");
+const classFilter = document.getElementById("classFilter");
+const chapterFilter = document.getElementById("chapterFilter");
+    const levelFilter = document.getElementById("levelFilter");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const formulaCards = document.querySelectorAll(".formula-card");
+
+    function filterFormulas() {
+        const search = searchInput.value.toLowerCase().trim();
+        const level = levelFilter.value;
+        const subject = subjectFilter.value;
+        const board = boardFilter.value;
+const selectedClass = classFilter.value;
+const chapter = chapterFilter.value;
+        let visibleCount = 0;
+
+        formulaCards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            const cardLevel = card.dataset.level;
+            const cardSubject = card.dataset.subject;
+            const cardBoard = card.dataset.board || "all";
+const cardClass = card.dataset.class || "all";
+const cardChapter = card.dataset.chapter || "all";
+
+            const matchesSearch = text.includes(search);
+            const matchesLevel = level === "all" || cardLevel === level;
+            const matchesSubject = subject === "all" || cardSubject === subject;
+            const matchesBoard = board === "all" || cardBoard === board;
+const matchesClass = selectedClass === "all" || cardClass === selectedClass;
+const matchesChapter = chapter === "all" || cardChapter === chapter;
+
+            if (
+    matchesSearch &&
+    matchesLevel &&
+    matchesSubject &&
+    matchesBoard &&
+    matchesClass &&
+    matchesChapter
+) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("formulaCount").textContent =
+            "Showing " + visibleCount + " formulas";
+
+        document.getElementById("noFormulas").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterFormulas);
+    levelFilter.addEventListener("change", filterFormulas);
+    subjectFilter.addEventListener("change", filterFormulas);
+    boardFilter.addEventListener("change", filterFormulas);
+classFilter.addEventListener("change", filterFormulas);
+chapterFilter.addEventListener("change", filterFormulas);
+
+    function copyFormula(formula) {
+        navigator.clipboard.writeText(formula)
+            .then(() => alert("Formula copied!"))
+            .catch(() => alert("Unable to copy. Please select the formula manually."));
+    }
+
+    filterFormulas();
+</script>
+
+</body>
+</html>

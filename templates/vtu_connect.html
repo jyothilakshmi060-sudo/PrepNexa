@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VTU Connect | PrepNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at top left, #30205b, transparent 40%),
+                linear-gradient(135deg, #090b18, #15102b, #090b18);
+            padding: 30px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 55px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            color: white;
+            background: #7651d5;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn:hover {
+            background: #916df0;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+
+        .heading p {
+            color: #c2bdd7;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .cards {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(39, 31, 67, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #a78bfa;
+            box-shadow: 0 12px 35px rgba(139, 92, 246, 0.2);
+        }
+
+        .card .symbol {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #c8c3d9;
+            line-height: 1.7;
+            min-height: 55px;
+            margin-bottom: 22px;
+        }
+
+        .visit-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #7651d5;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .visit-btn:hover {
+            background: #9875f2;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 55px;
+            color: #9992b0;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+        }
+
+/* =================================
+   VTU CONNECT - COMPACT CARD GRID
+================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1450px;
+    width: 95%;
+    margin: 35px auto;
+}
+
+.card {
+    padding: 22px 18px;
+    min-height: 230px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card .symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin: 5px 0 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.card .visit-btn {
+    font-size: 13px;
+    padding: 10px 15px;
+    margin-top: auto;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Prep<span>Nexa</span></div>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="dashboard-btn">
+            ← PrepNexa Dashboard
+        </a>
+    </nav>
+
+    <section class="heading">
+        <h1>VTU Connect</h1>
+        <p>
+            Access official VTU resources, internship opportunities,
+            learning videos and engineering syllabus information.
+        </p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="symbol">🏛️</div>
+            <h2>VTU Official Website</h2>
+            <p>
+                Visit Visvesvaraya Technological University for
+                official announcements and university updates.
+            </p>
+            <a href="https://vtu.ac.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="visit-btn">
+                Visit VTU Website →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">💼</div>
+            <h2>VTU Internship</h2>
+            <p>
+                Explore internship opportunities and access
+                the VTU internship portal.
+            </p>
+            <a href="https://vtu.internyet.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="visit-btn">
+                Explore Internships →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🎥</div>
+            <h2>VTU Learning Channel</h2>
+            <p>
+                Watch educational lectures and learning videos
+                through VTU e-Shikshana.
+            </p>
+            <a href="https://www.youtube.com/c/VTUeShikshanaProgramme"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="visit-btn">
+                Watch Videos →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📚</div>
+            <h2>VTU Syllabus & Scheme</h2>
+            <p>
+                Access engineering syllabus information and
+                available academic schemes.
+            </p>
+            <a href="https://vtu.ac.in/en/b-e-scheme-syllabus/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="visit-btn">
+                View Syllabus →
+            </a>
+        </div>
+
+<!-- VTU CIRCULARS -->
+<div class="card">
+    <div class="symbol">📢</div>
+    <h2>VTU Circulars</h2>
+    <p>
+        Access VTU notifications, examination announcements,
+        academic updates and important circulars.
+    </p>
+    <a href="https://vtu.ac.in/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="visit-btn">
+        View VTU Circulars →
+    </a>
+</div>
+
+<!-- VTU CIRCLE -->
+<div class="card">
+    <div class="symbol">📚</div>
+    <h2>VTU Circle - Notes</h2>
+    <p>
+        Explore VTU subject notes, model question papers,
+        previous-year papers, question banks and lab programs.
+    </p>
+    <a href="https://vtucircle.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="visit-btn">
+        Explore VTU Notes →
+    </a>
+</div>
+
+<!-- VTU SGPA & CGPA CALCULATOR -->
+<div class="card">
+    <div class="symbol">🧮</div>
+
+    <h2>VTU SGPA & CGPA Calculator</h2>
+
+    <p>
+        Calculate your semester SGPA, overall CGPA
+        and approximate percentage using your subject
+        credits and grade points.
+    </p>
+
+    <a href="https://www.vtulife.in/vtu-sgpa-cgpa-calculator"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="visit-btn">
+    Calculate SGPA & CGPA →
+</a>
+
+    </section>
+
+    <footer>
+        PrepNexa | Your Smart Learning Companion
+    </footer>
+
+</body>
+</html>

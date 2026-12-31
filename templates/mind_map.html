@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map | PrepNexa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .mindmap-page {
+            min-height: 100vh;
+            padding: 35px 20px;
+            color: white;
+            background: radial-gradient(circle at top, #29245c, #101329 65%);
+        }
+
+        .mindmap-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .mindmap-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .mindmap-header h1 {
+            font-size: 36px;
+            color: #c6b5ff;
+            margin-bottom: 8px;
+        }
+
+        .mindmap-header p {
+            color: #b9b8d2;
+        }
+
+        .mindmap-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .mindmap-form select {
+    width: 320px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #7565ad;
+    background: #1c2042;
+    color: white;
+    outline: none;
+    cursor: pointer;
+}
+
+.mindmap-form select option {
+    background: #1c2042;
+    color: white;
+}
+.topic-search {
+    position: relative;
+    width: 320px;
+}
+
+.topic-search input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.topic-suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #242749;
+    border: 1px solid #7565ad;
+    border-radius: 10px;
+    z-index: 20;
+}
+
+.topic-suggestions div {
+    padding: 12px;
+    cursor: pointer;
+    color: white;
+}
+
+.topic-suggestions div:hover {
+    background: #6545d8;
+}
+        .mindmap-form input {
+            width: 320px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #7565ad;
+            background: #1c2042;
+            color: white;
+            outline: none;
+        }
+
+        .mindmap-form button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #9774ff, #6545d8);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mindmap-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px #8060ff66;
+        }
+
+        .mindmap-board {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 150px 170px 150px;
+            gap: 15px;
+            min-height: 520px;
+            padding: 25px;
+            border: 1px solid #514879;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #191b3c, #17152f);
+            overflow: hidden;
+        }
+
+        .mindmap-board::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #7955ff18;
+            filter: blur(80px);
+            top: 25%;
+            left: 35%;
+            pointer-events: none;
+        }
+
+        .mindmap-lines {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .mindmap-lines line {
+            stroke-width: 3;
+            stroke-linecap: round;
+            opacity: 0.8;
+        }
+
+        .mindmap-center,
+        .mindmap-branch {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 18px;
+        }
+
+        .mindmap-center {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: center;
+            justify-self: center;
+            width: 190px;
+            min-height: 115px;
+            padding: 18px;
+            background: linear-gradient(135deg, #986aff, #5738bd);
+            border: 2px solid #c9adff;
+            box-shadow: 0 0 30px #916aff77;
+            font-size: 20px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .mindmap-branch {
+            padding: 15px;
+            min-width: 0;
+            background: #242749;
+            border: 1px solid var(--branch-color);
+            box-shadow: 0 0 18px color-mix(in srgb, var(--branch-color) 20%, transparent);
+            transition: 0.3s;
+        }
+
+        .mindmap-branch:hover {
+            transform: translateY(-5px);
+            background: #30335b;
+        }
+
+        .mindmap-branch h3 {
+            color: var(--branch-color);
+            margin: 5px 0 10px;
+            font-size: 17px;
+        }
+
+        .mindmap-branch p {
+            color: #d0cee4;
+            font-size: 13px;
+            margin: 4px 0;
+        }
+
+        .mindmap-branch .branch-icon {
+            font-size: 25px;
+        }
+
+/* Expandable Mind Map Branches */
+
+.mindmap-branch {
+    cursor: pointer;
+    display: block;
+    overflow: auto;
+}
+
+.mindmap-branch summary {
+    list-style: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.mindmap-branch summary::-webkit-details-marker {
+    display: none;
+}
+
+.mindmap-branch summary h3 {
+    margin: 8px 0;
+}
+
+.branch-toggle {
+    display: inline-block;
+    color: var(--branch-color);
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.mindmap-branch[open] {
+    z-index: 5;
+    background: #30335b;
+    box-shadow: 0 0 25px #9774ff66;
+}
+
+.mindmap-branch[open] .branch-content {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff30;
+    text-align: left;
+}
+
+.branch-content p {
+    line-height: 1.7;
+}
+
+.branch-points {
+    margin-top: 10px;
+}
+
+
+        .branch-1 {
+            grid-column: 2;
+            grid-row: 1;
+            --branch-color: #55d6be;
+        }
+
+        .branch-2 {
+            grid-column: 1;
+            grid-row: 2;
+            --branch-color: #ffbd69;
+        }
+
+        .branch-3 {
+            grid-column: 3;
+            grid-row: 2;
+            --branch-color: #ff79a8;
+        }
+
+        .branch-4 {
+            grid-column: 1;
+            grid-row: 3;
+            --branch-color: #7fb4ff;
+        }
+
+        .branch-5 {
+            grid-column: 3;
+            grid-row: 3;
+            --branch-color: #c59aff;
+        }
+
+        .mindmap-empty {
+            grid-column: 1 / 4;
+            grid-row: 1 / 4;
+            align-self: center;
+            text-align: center;
+            color: #c4bfdf;
+            z-index: 2;
+        }
+
+        .mindmap-empty .empty-icon {
+            font-size: 55px;
+        }
+
+        .mindmap-empty h2 {
+            color: #c5b1ff;
+        }
+
+        .mindmap-tip {
+            text-align: center;
+            color: #a9a5c5;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        @media(max-width: 700px) {
+            .mindmap-board {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px;
+            }
+
+            .mindmap-lines {
+                display: none;
+            }
+
+            .mindmap-center {
+                width: 100%;
+                min-height: 90px;
+                order: -1;
+            }
+
+            .mindmap-branch {
+                width: 100%;
+                min-height: 120px;
+            }
+
+            .mindmap-empty {
+                padding: 35px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="mindmap-page">
+    <div class="mindmap-container">
+
+        <div class="mindmap-header">
+            <h1>🧠 Mind Map Studio</h1>
+            <p>Explore topics, connect ideas and learn visually.</p>
+        </div>
+
+        <div class="mindmap-form">
+
+    <select id="topicDropdown" onchange="selectMindMapTopic()">
+        <option value="">📚 Select a topic</option>
+
+        <optgroup label="🔬 Science">
+            <option value="Life Processes">Life Processes</option>
+            <option value="Photosynthesis">Photosynthesis</option>
+            <option value="Respiration">Respiration</option>
+            <option value="Human Digestive System">Human Digestive System</option>
+            <option value="Transportation in Plants">Transportation in Plants</option>
+            <option value="Reproduction in Organisms">Reproduction in Organisms</option>
+            <option value="Acids, Bases and Salts">Acids, Bases and Salts</option>
+            <option value="Metals and Non-Metals">Metals and Non-Metals</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Magnetic Effects of Electric Current">Magnetic Effects of Electric Current</option>
+        </optgroup>
+
+        <optgroup label="💻 Computer Science">
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Natural Language Processing">Natural Language Processing</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Computer Networks">Computer Networks</option>
+            <option value="Database Management System">Database Management System</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Internet of Things">Internet of Things</option>
+        </optgroup>
+
+        <optgroup label="📐 Mathematics">
+            <option value="Trigonometry">Trigonometry</option>
+            <option value="Quadratic Equations">Quadratic Equations</option>
+            <option value="Probability">Probability</option>
+            <option value="Statistics">Statistics</option>
+            <option value="Matrices">Matrices</option>
+            <option value="Differentiation">Differentiation</option>
+        </optgroup>
+    </select>
+
+    <div class="topic-search">
+    <input type="text" id="topicInput"
+           placeholder="Search or type a topic..."
+           autocomplete="off"
+           oninput="showTopicSuggestions()">
+
+    <div id="topicSuggestions" class="topic-suggestions"></div>
+</div>
+
+    <button onclick="generateMindMap()">
+        ✨ Create Mind Map
+    </button>
+
+</div>
+
+        <div class="mindmap-board" id="mindmapBoard">
+
+            <div class="mindmap-empty">
+                <div class="empty-icon">🌌</div>
+                <h2>Your Ideas, Connected!</h2>
+                <p>Enter a topic to create your visual mind map.</p>
+            </div>
+
+        </div>
+
+        <div class="mindmap-tip">
+            💡 PrepNexa Mind Map Studio — Learn smarter, not harder.
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    function selectMindMapTopic() {
+    const dropdown = document.getElementById("topicDropdown");
+    const input = document.getElementById("topicInput");
+
+    if (dropdown.value) {
+        input.value = dropdown.value;
+    }
+}
+function showTopicSuggestions() {
+
+    const input = document.getElementById("topicInput");
+    const suggestions = document.getElementById("topicSuggestions");
+
+    const topics = [
+        "Life Processes",
+        "Photosynthesis",
+        "Respiration",
+        "Human Digestive System",
+        "Transportation in Plants",
+        "Reproduction in Organisms",
+        "Acids, Bases and Salts",
+        "Metals and Non-Metals",
+        "Electricity",
+        "Magnetic Effects of Electric Current",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Operating Systems",
+        "Computer Networks",
+        "Database Management System",
+        "Data Structures",
+        "Cloud Computing",
+        "Cyber Security",
+        "Internet of Things",
+        "Trigonometry",
+        "Quadratic Equations",
+        "Probability",
+        "Statistics",
+        "Matrices",
+        "Differentiation"
+    ];
+
+    const search = input.value.toLowerCase().trim();
+
+    suggestions.innerHTML = "";
+
+    if (!search) {
+        suggestions.style.display = "none";
+        return;
+    }
+
+    const matches = topics.filter(topic =>
+        topic.toLowerCase().includes(search)
+    );
+
+    matches.forEach(topic => {
+
+        const item = document.createElement("div");
+
+        item.textContent = topic;
+
+        item.onclick = function() {
+            input.value = topic;
+            suggestions.style.display = "none";
+        };
+
+        suggestions.appendChild(item);
+    });
+
+    suggestions.style.display =
+        matches.length > 0 ? "block" : "none";
+}
+
+async function generateMindMap() {
+
+    const topic = document.getElementById("topicInput").value.trim();
+    const board = document.getElementById("mindmapBoard");
+
+    if (!topic) {
+        alert("Please enter a topic first!");
+        return;
+    }
+
+    board.innerHTML = `
+        <div class="mindmap-empty">
+            <div class="empty-icon">⏳</div>
+            <h2>Creating Your Mind Map...</h2>
+            <p>Analyzing textbook content...</p>
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch("/generate-mind-map", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ topic: topic })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to generate mind map.");
+        }
+
+        const branches = [
+            ["definition", "📘", "Definition", "branch-1"],
+            ["concepts", "⭐", "Key Concepts", "branch-2"],
+            ["process", "⚙️", "Process", "branch-3"],
+            ["important_points", "📝", "Important Points", "branch-4"],
+            ["applications", "🎯", "Applications", "branch-5"]
+        ];
+
+        board.innerHTML = `
+            <svg class="mindmap-lines" id="mindmapLines"></svg>
+            <div class="mindmap-center" id="mindmapCenter">
+                🧠<br>${escapeHTML(result.topic)}
+            </div>
+        `;
+
+        branches.forEach(([key, icon, title, className]) => {
+
+            const content = (result.mind_map || {})[key] || {};
+            const answer = content.answer || "No information found.";
+            const points = content.key_points || [];
+
+            const details = document.createElement("details");
+            details.className = "mindmap-branch " + className;
+
+            const summary = document.createElement("summary");
+
+            const branchIcon = document.createElement("div");
+            branchIcon.className = "branch-icon";
+            branchIcon.textContent = icon;
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const toggle = document.createElement("span");
+            toggle.className = "branch-toggle";
+            toggle.textContent = "＋ Open";
+
+            summary.append(branchIcon, heading, toggle);
+
+            const contentBox = document.createElement("div");
+            contentBox.className = "branch-content";
+
+            const answerText = document.createElement("p");
+            answerText.textContent = answer;
+            contentBox.appendChild(answerText);
+
+            points.forEach(point => {
+                const pointText = document.createElement("p");
+                pointText.textContent = "• " + point;
+                contentBox.appendChild(pointText);
+            });
+
+            details.append(summary, contentBox);
+
+            details.addEventListener("toggle", () => {
+                toggle.textContent = details.open ? "− Close" : "＋ Open";
+            });
+
+            board.appendChild(details);
+        });
+
+        drawMindMapLines();
+
+    } catch (error) {
+
+        board.innerHTML = `
+            <div class="mindmap-empty">
+                <div class="empty-icon">⚠️</div>
+                <h2>Mind Map Could Not Be Created</h2>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+    }
+}
+
+
+function drawMindMapLines() {
+
+    const board = document.getElementById("mindmapBoard");
+    const svg = document.getElementById("mindmapLines");
+    const center = document.getElementById("mindmapCenter");
+
+    if (!board || !svg || !center) return;
+
+    if (window.innerWidth <= 700) return;
+
+    const boardRect = board.getBoundingClientRect();
+    const centerRect = center.getBoundingClientRect();
+
+    const x1 = centerRect.left + centerRect.width / 2 - boardRect.left;
+    const y1 = centerRect.top + centerRect.height / 2 - boardRect.top;
+
+    svg.setAttribute(
+        "viewBox",
+        `0 0 ${board.clientWidth} ${board.clientHeight}`
+    );
+
+    const colors = [
+        "#55d6be",
+        "#ffbd69",
+        "#ff79a8",
+        "#7fb4ff",
+        "#c59aff"
+    ];
+
+    let lines = "";
+
+    for (let i = 1; i <= 5; i++) {
+
+        const branch = board.querySelector(".branch-" + i);
+
+        if (!branch) continue;
+
+        const rect = branch.getBoundingClientRect();
+
+        const x2 = rect.left + rect.width / 2 - boardRect.left;
+        const y2 = rect.top + rect.height / 2 - boardRect.top;
+
+        lines += `
+            <line
+                x1="${x1}"
+                y1="${y1}"
+                x2="${x2}"
+                y2="${y2}"
+                stroke="${colors[i - 1]}"
+            />
+        `;
+    }
+
+    svg.innerHTML = lines;
+}
+
+
+function escapeHTML(value) {
+
+    const element = document.createElement("div");
+    element.textContent = value;
+
+    return element.innerHTML;
+}
+
+
+window.addEventListener("resize", () => {
+
+    if (document.getElementById("mindmapCenter")) {
+        drawMindMapLines();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

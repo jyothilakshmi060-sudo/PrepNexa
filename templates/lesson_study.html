@@ -1,0 +1,379 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Study - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .lesson-select {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #7660a8;
+            background: #17132b;
+            color: white;
+            font-size: 15px;
+        }
+
+        .lesson-select option {
+            background: #17132b;
+            color: white;
+        }
+
+        .lesson-input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #7660a8;
+            background: #17132b;
+            color: white;
+            font-size: 15px;
+        }
+
+        .lesson-input::placeholder {
+            color: #aaa0bd;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Prep<span>Nexa</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <a href="/dashboard" class="nav-button">Dashboard</a>
+</nav>
+
+<section class="dashboard-page">
+
+    <div class="dashboard-intro">
+
+        <div class="badge">📚 Lesson Study</div>
+
+        <h1>
+            Study a Lesson,
+            <span>Step by Step.</span>
+        </h1>
+
+        <p>
+            Select your education level, choose a lesson,
+            or type your own topic to begin studying.
+        </p>
+
+    </div>
+
+    <div class="education-container">
+
+        <h2>Select Your Lesson</h2>
+
+        <p class="section-text">
+            Choose your education level and lesson.
+        </p>
+
+        <div class="form-group">
+
+            <label for="educationLevel">
+                Education Level
+            </label>
+
+            <select id="educationLevel"
+                    class="lesson-select"
+                    onchange="loadLessons()">
+
+                <option value="">Select Education Level</option>
+                <option value="school">School</option>
+                <option value="pu">PU</option>
+                <option value="engineering">Engineering</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="lesson">
+                Select Lesson
+            </label>
+
+            <input
+                type="text"
+                id="lesson"
+                class="lesson-input"
+                list="lessonOptions"
+                placeholder="Select or type a lesson..."
+                oninput="loadTopics()">
+
+            <datalist id="lessonOptions"></datalist>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="topic">
+                Select or Type Topic
+            </label>
+
+            <input
+                type="text"
+                id="topic"
+                class="lesson-input"
+                list="topicOptions"
+                placeholder="Select or type a topic...">
+
+            <datalist id="topicOptions"></datalist>
+
+        </div>
+
+        <button
+            type="button"
+            class="primary-button"
+            onclick="startLesson()">
+
+            Start Lesson Study →
+
+        </button>
+
+    </div>
+
+    <div class="text-preview-card">
+
+        <div class="preview-header">
+
+            <h2>What you'll get</h2>
+
+            <p>
+                PrepNexa will guide you through your selected topic.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                ❓
+                <h3>Important Questions</h3>
+                <p>Study important questions from your selected topic.</p>
+            </div>
+
+            <div class="feature-card">
+                ✍️
+                <h3>Short Answers</h3>
+                <p>Get answers with important points and keywords.</p>
+            </div>
+
+            <div class="feature-card">
+                📊
+                <h3>Diagrams</h3>
+                <p>View related diagrams from your textbook.</p>
+            </div>
+
+            <div class="feature-card">
+                🧠
+                <h3>Lesson Mind Map</h3>
+                <p>Revise your topic using a structured summary.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const lessonData = {
+
+    school: {
+        "Life Processes": [
+            "Nutrition",
+            "Respiration",
+            "Transportation",
+            "Excretion"
+        ],
+        "Control and Coordination": [
+            "Nervous System",
+            "Reflex Action",
+            "Hormones"
+        ],
+        "Electricity": [
+            "Electric Current",
+            "Ohm's Law",
+            "Resistance"
+        ],
+        "Metals and Non-metals": [
+            "Properties of Metals",
+            "Reactivity Series",
+            "Corrosion"
+        ],
+        "Light": [
+            "Reflection",
+            "Refraction",
+            "Lenses"
+        ]
+    },
+
+    pu: {
+        "Reproduction": [
+            "Sexual Reproduction",
+            "Human Reproductive System",
+            "Reproductive Health"
+        ],
+        "Genetics and Evolution": [
+            "Mendel's Laws",
+            "Inheritance",
+            "Evolution"
+        ],
+        "Biotechnology": [
+            "Principles of Biotechnology",
+            "Applications of Biotechnology",
+            "Genetic Engineering"
+        ]
+    },
+
+    engineering: {
+        "Data Structures": [
+            "Arrays",
+            "Linked Lists",
+            "Stacks and Queues",
+            "Trees"
+        ],
+        "Database Management Systems": [
+            "Introduction to DBMS",
+            "ER Model",
+            "Normalization",
+            "SQL"
+        ],
+        "Operating Systems": [
+            "Process Management",
+            "CPU Scheduling",
+            "Memory Management",
+            "Deadlocks"
+        ],
+        "Computer Networks": [
+            "OSI Model",
+            "TCP/IP Model",
+            "Network Topologies",
+            "Routing"
+        ]
+    }
+
+};
+
+function loadLessons() {
+
+    const level =
+        document.getElementById("educationLevel").value;
+
+    const lessonInput =
+        document.getElementById("lesson");
+
+    const lessonOptions =
+        document.getElementById("lessonOptions");
+
+    lessonInput.value = "";
+    document.getElementById("topic").value = "";
+    document.getElementById("topicOptions").innerHTML = "";
+
+    lessonOptions.innerHTML = "";
+
+    if (!level) return;
+
+    Object.keys(lessonData[level]).forEach(lesson => {
+
+        const option = document.createElement("option");
+
+        option.value = lesson;
+
+        lessonOptions.appendChild(option);
+
+    });
+
+}
+
+function loadTopics() {
+
+    const level =
+        document.getElementById("educationLevel").value;
+
+    const lesson =
+        document.getElementById("lesson").value.trim();
+
+    const topicInput =
+        document.getElementById("topic");
+
+    const topicOptions =
+        document.getElementById("topicOptions");
+
+    topicOptions.innerHTML = "";
+    topicInput.value = "";
+
+    if (!level || !lessonData[level][lesson]) return;
+
+    lessonData[level][lesson].forEach(topic => {
+
+        const option = document.createElement("option");
+
+        option.value = topic;
+
+        topicOptions.appendChild(option);
+
+    });
+
+}
+
+function startLesson() {
+
+    const lesson =
+        document.getElementById("lesson").value.trim();
+
+    const topic =
+        document.getElementById("topic").value.trim();
+
+    if (!document.getElementById("educationLevel").value) {
+        alert("Please select your education level.");
+        return;
+    }
+
+    if (!lesson) {
+        alert("Please select or type a lesson.");
+        return;
+    }
+
+    if (!topic) {
+        alert("Please select or type a topic.");
+        return;
+    }
+
+    window.location.href =
+        "/lesson-study/topic/" +
+        encodeURIComponent(topic);
+
+}
+
+</script>
+
+</body>
+</html>
+```

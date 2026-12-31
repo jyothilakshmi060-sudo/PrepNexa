@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lesson Learning - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1020;
+            color: #f1edff;
+            font-family: Arial, sans-serif;
+        }
+
+        .lesson-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .lesson-hero {
+            padding: 40px 30px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #24153f, #39245e);
+            border: 1px solid #62478b;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        .lesson-tag {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #51347b;
+            color: #e8d9ff;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .lesson-hero h1 {
+            font-size: 34px;
+            margin: 8px 0 12px;
+            color: white;
+        }
+
+        .lesson-hero p {
+            color: #d1c5e8;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .lesson-section {
+            background: #151c30;
+            border: 1px solid #303b58;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            color: #d8baff;
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .lesson-card {
+            background: #1d2740;
+            border: 1px solid #394967;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .lesson-card h3 {
+            color: #e5c9ff;
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        .lesson-card p {
+            color: #e0e5f2;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .key-points {
+            background: #202c42;
+            border-left: 4px solid #a77be8;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        .key-points h4 {
+            color: #d9baff;
+            margin-top: 0;
+        }
+
+        .key-points ul {
+            padding-left: 22px;
+            color: #e2e7f2;
+            line-height: 1.9;
+        }
+
+        .diagram-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #10182a;
+            border: 1px solid #3b4966;
+            border-radius: 14px;
+        }
+
+        .diagram-box h4 {
+            color: #d8baff;
+        }
+
+        .diagram-item {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .diagram-item img {
+            max-width: 100%;
+            max-height: 450px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .diagram-item p {
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .exam-box {
+            background: #202d40;
+            border: 1px solid #49627b;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .exam-box h4 {
+            color: #9ed7ff;
+            margin-top: 0;
+        }
+
+        .question-card {
+            background: #1d2740;
+            border: 1px solid #394967;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+
+        .question-card h3 {
+            color: #e5c9ff;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .question-card p {
+            color: #dce4f2;
+            line-height: 1.7;
+        }
+
+        .answer-label {
+            color: #9ee5bb;
+            font-weight: bold;
+        }
+
+        .source-label {
+            color: #aab8d0;
+            font-size: 13px;
+        }
+
+        .revision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .revision-card {
+            background: #202a42;
+            border: 1px solid #3d4c6b;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .revision-card h3 {
+            color: #d8baff;
+            font-size: 16px;
+        }
+
+        .revision-card p {
+            color: #d3dced;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .back-button {
+            display: inline-block;
+            text-decoration: none;
+            background: #7650a9;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .back-button:hover {
+            background: #9169c7;
+        }
+
+        .empty-box {
+            background: #1d2740;
+            border: 1px solid #394967;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            .lesson-container {
+                padding: 12px;
+                margin-top: 20px;
+            }
+
+            .lesson-hero {
+                padding: 25px 20px;
+            }
+
+            .lesson-hero h1 {
+                font-size: 27px;
+            }
+
+            .lesson-section {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        Prep<span>Nexa</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <a href="/lesson-study" class="nav-button">
+        Back
+    </a>
+</nav>
+
+
+<section class="lesson-container">
+
+    <!-- LESSON INTRODUCTION -->
+
+    <div class="lesson-hero">
+
+        <div class="lesson-tag">
+            📚 PREPNEXA LESSON LEARNING
+        </div>
+
+        <h1>
+            {{ lesson.replace("-", " ").title() }}
+        </h1>
+
+        <p>
+            Understand this lesson step by step with simple explanations,
+            textbook diagrams, important points and exam preparation.
+        </p>
+
+    </div>
+
+
+    {% if questions %}
+
+    <!-- LESSON OVERVIEW -->
+
+    <div class="lesson-section">
+
+        <h2 class="section-heading">
+            📖 Lesson Overview
+        </h2>
+
+        <p style="line-height:1.8;color:#dce4f2;">
+            This lesson contains explanations and questions generated
+            from your uploaded study material. Read each concept
+            carefully and revise the important points.
+        </p>
+
+        <div class="revision-grid">
+
+            <div class="revision-card">
+                <h3>📚 Concepts</h3>
+                <p>
+                    Understand the important ideas in this lesson.
+                </p>
+            </div>
+
+            <div class="revision-card">
+                <h3>📊 Diagrams</h3>
+                <p>
+                    Study related diagrams extracted from your textbook.
+                </p>
+            </div>
+
+            <div class="revision-card">
+                <h3>⭐ Key Points</h3>
+                <p>
+                    Remember important information for examinations.
+                </p>
+            </div>
+
+            <div class="revision-card">
+                <h3>✍️ Questions</h3>
+                <p>
+                    Practise questions with their answers.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXPLANATIONS -->
+
+    <div class="lesson-section">
+
+        <h2 class="section-heading">
+            🧠 Understand the Lesson
+        </h2>
+
+        {% for item in questions %}
+
+        <div class="lesson-card">
+
+            <h3>
+                Concept {{ loop.index }}:
+                {{ item.question }}
+            </h3>
+
+            <p>
+                {{ item.answer }}
+            </p>
+
+            <div class="key-points">
+
+                <h4>⭐ Important Points</h4>
+
+                {% if item.key_points %}
+
+                <ul>
+                    {% for point in item.key_points[:6] %}
+                    <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% else %}
+
+                <p>
+                    Revise the explanation above to understand
+                    this concept.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RELATED DIAGRAMS -->
+
+            {% if item.diagrams %}
+
+            <div class="diagram-box">
+
+                <h4>📊 Related Textbook Diagrams</h4>
+
+                {% for diagram in item.diagrams %}
+
+                <div class="diagram-item">
+
+                    <img
+                        src="{{ diagram.path }}"
+                        alt="Related textbook diagram"
+                    >
+
+                    <p>
+                        Textbook page {{ diagram.page }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="exam-box">
+
+                <h4>🎯 Exam Guidance</h4>
+
+                <p>
+                    Begin your answer with the definition or
+                    main explanation. Then write the important
+                    points in a clear order. Include a labelled
+                    diagram wherever required.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- REVISION -->
+
+    <div class="lesson-section">
+
+        <h2 class="section-heading">
+            🔄 Quick Revision
+        </h2>
+
+        <p style="color:#dce4f2;line-height:1.8;">
+            Revise these concepts before attempting your examination.
+        </p>
+
+        {% for item in questions %}
+
+        <div class="revision-card" style="margin-bottom:12px;">
+
+            <h3>
+                {{ loop.index }}. {{ item.question }}
+            </h3>
+
+            {% if item.key_points %}
+
+            <ul style="color:#dce4f2;line-height:1.8;">
+
+                {% for point in item.key_points[:3] %}
+                <li>{{ point }}</li>
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>{{ item.answer }}</p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- PRACTICE QUESTIONS -->
+
+    <div class="lesson-section">
+
+        <h2 class="section-heading">
+            ✍️ Practice Questions and Answers
+        </h2>
+
+        {% for item in questions %}
+
+        <div class="question-card">
+
+            <h3>
+                Q{{ loop.index }}. {{ item.question }}
+            </h3>
+
+            <p>
+                <span class="answer-label">Answer:</span>
+                {{ item.answer }}
+            </p>
+
+            <p class="source-label">
+                Source: {{ item.source }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- FINAL STUDY TIPS -->
+
+    <div class="lesson-section">
+
+        <h2 class="section-heading">
+            💡 Tips to Score Better
+        </h2>
+
+        <ul style="color:#dce4f2;line-height:2;">
+
+            <li>Understand the concept instead of memorising blindly.</li>
+
+            <li>Remember important definitions and keywords.</li>
+
+            <li>Practise diagrams and their labels.</li>
+
+            <li>Write answers in clear and organised points.</li>
+
+            <li>Revise the lesson regularly.</li>
+
+        </ul>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-box">
+
+        <h2>No lesson content available</h2>
+
+        <p>
+            Please upload the related textbook PDF before
+            starting this lesson.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <a href="/lesson-study" class="back-button">
+        ← Back to Lessons
+    </a>
+
+</section>
+
+</body>
+</html>

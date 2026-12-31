@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PrepNexa</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B1736;
+            color: #F1F5FF;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #070F27;
+            border-bottom: 1px solid #293F6B;
+        }
+
+        .logo { color: #FFFFFF; }
+        .logo span { color: #819CF5; }
+
+        .nav-links a { color: #D4DEF5; }
+        .nav-links a:hover { color: #9BB2FF; }
+
+        .nav-button {
+            background: linear-gradient(135deg, #243D75, #304F91);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .dashboard-page {
+            background: #0B1736;
+            padding: 50px 7%;
+            min-height: 100vh;
+        }
+
+        .dashboard-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #17294E;
+            color: #C7D2FE;
+            border: 1px solid #344C7D;
+            padding: 9px 18px;
+            border-radius: 25px;
+        }
+
+        .dashboard-intro h1 {
+            color: #F1F5FF;
+            margin-top: 20px;
+            font-size: 34px;
+        }
+
+        .dashboard-intro p { color: #B8C7E6; }
+
+        .education-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: linear-gradient(135deg, #14264B, #192D55);
+            border: 1px solid #293F6B;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0 45px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.25);
+        }
+
+        .education-info div {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .education-info span {
+            color: #B8C7E6;
+            font-size: 14px;
+        }
+
+        .education-info strong {
+            color: #FFFFFF;
+            font-size: 18px;
+        }
+
+        .workspace-section h2 {
+            color: #F1F5FF;
+            margin-bottom: 10px;
+        }
+
+        .workspace-section > p {
+            color: #B8C7E6;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .tool-card {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: linear-gradient(145deg, #14264B, #192D55);
+            border: 1px solid #293F6B;
+            border-radius: 16px;
+            padding: 25px;
+            text-decoration: none;
+            transition: .3s ease;
+            box-shadow: 0 5px 18px rgba(0,0,0,.2);
+            min-height: 175px;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(145deg, #1C3260, #233D70);
+            border-color: #819CF5;
+            box-shadow: 0 10px 25px rgba(45,75,145,.25);
+        }
+
+        .tool-icon {
+            font-size: 32px;
+            min-width: 45px;
+        }
+
+        .tool-content h3 {
+            color: #F1F5FF;
+            margin: 0 0 10px;
+        }
+
+        .tool-content p {
+            color: #C1CEE8;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .tool-link {
+            display: inline-block;
+            color: #9BB2FF;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .tool-card:hover .tool-link { color: #FFFFFF; }
+
+        .new-section {
+            margin-top: 48px;
+        }
+
+        .new-label {
+            display: inline-block;
+            font-size: 12px;
+            color: #BFD0FF;
+            background: #263D70;
+            border: 1px solid #526DAA;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-page { padding: 35px 5%; }
+
+            .dashboard-intro h1 { font-size: 27px; }
+
+            .education-info,
+            .dashboard-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Prep<span>Nexa</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <a href="/education" class="nav-button">Change Education</a>
+</nav>
+
+<main class="dashboard-page">
+
+    <section class="dashboard-intro">
+        <div class="badge">🎓 YOUR AI LEARNING STUDIO</div>
+
+        <h1>Make every study session count.</h1>
+
+        <p>
+            Learn smarter, prepare better and feel confident
+            about your exams with PrepNexa.
+        </p>
+    </section>
+
+    <section class="education-info">
+
+        <div>
+            <span>Your Education</span>
+            <strong>{{ class_level if class_level else "Student" }}</strong>
+        </div>
+
+        <div>
+            <span>Board / Institution</span>
+            <strong>{{ board if board else "Not selected" }}</strong>
+        </div>
+
+        <div>
+            <span>Subject</span>
+            <strong>{{ subject if subject else "Not selected" }}</strong>
+        </div>
+
+    </section>
+
+    <section class="workspace-section">
+
+        <h2>Your Study Workspaces</h2>
+        <p>Choose a workspace to continue your preparation.</p>
+
+        <div class="dashboard-options">
+
+            <!-- 1. Study Materials -->
+
+            <a href="/study-material" class="tool-card">
+                <div class="tool-icon">📖</div>
+                <div class="tool-content">
+                    <h3>Study Materials</h3>
+                    <p>Upload textbooks and study materials
+                    for analysis and topic detection.</p>
+                    <span class="tool-link">Explore Materials →</span>
+                </div>
+            </a>
+
+            <!-- 2. Question Generator -->
+
+            <a href="/question-generator" class="tool-card">
+                <div class="tool-icon">📝</div>
+                <div class="tool-content">
+                    <h3>Question Generator</h3>
+                    <p>Practise with questions based on your
+                    selected topics and study materials.</p>
+                    <span class="tool-link">Generate Questions →</span>
+                </div>
+            </a>
+
+            <!-- 3. Answer Evaluation -->
+
+            <a href="/answer-evaluation" class="tool-card">
+                <div class="tool-icon">✍️</div>
+                <div class="tool-content">
+                    <h3>Answer Evaluation</h3>
+                    <p>Evaluate your answers and identify important
+                    points to improve your exam performance.</p>
+                    <span class="tool-link">Check My Answer →</span>
+                </div>
+            </a>
+
+            <!-- 4. Diagram Learning -->
+
+            <a href="/diagram-learning" class="tool-card">
+                <div class="tool-icon">🔬</div>
+                <div class="tool-content">
+                    <h3>Diagram Learning</h3>
+                    <p>Understand diagrams, labels and drawing steps
+                    from your uploaded textbook.</p>
+                    <span class="tool-link">Explore Diagrams →</span>
+                </div>
+            </a>
+
+            <!-- 5. Mind Maps -->
+
+            <a href="/mind-map" class="tool-card">
+                <div class="tool-icon">🧠</div>
+                <div class="tool-content">
+                    <h3>Mind Maps</h3>
+                    <p>Connect important topics and concepts
+                    through visual mind maps.</p>
+                    <span class="tool-link">Create Mind Map →</span>
+                </div>
+            </a>
+
+            <!-- 6. Formula Library -->
+
+            <a href="/formula-library" class="tool-card">
+                <div class="tool-icon">🧮</div>
+                <div class="tool-content">
+                    <h3>Formula Library</h3>
+                    <p>Explore formulas with explanations,
+                    symbol meanings and solved examples.</p>
+                    <span class="tool-link">Explore Formulas →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="workspace-section new-section">
+
+        <h2>
+            More Ways to Learn
+            <span class="new-label">NEW</span>
+        </h2>
+
+        <p>
+            Connect with academic resources, learn through videos
+            and prove your knowledge with certificates.
+        </p>
+
+        <div class="dashboard-options">
+
+            <a href="/vtu-connect" class="tool-card">
+                <div class="tool-icon">🎓</div>
+                <div class="tool-content">
+                    <h3>VTU Connect</h3>
+                    <p>
+                        Explore VTU schemes, semester syllabus
+                        resources and academic information.
+                    </p>
+                    <span class="tool-link">Explore VTU Resources →</span>
+                </div>
+            </a>
+
+            <a href="/learn-videos" class="tool-card">
+                <div class="tool-icon">🎥</div>
+                <div class="tool-content">
+                    <h3>Learn with Videos</h3>
+                    <p>
+                        Discover educational videos and visual
+                        explanations for difficult topics.
+                    </p>
+                    <span class="tool-link">Watch and Learn →</span>
+                </div>
+            </a>
+
+            <a href="/certification" class="tool-card">
+                <div class="tool-icon">🏆</div>
+                <div class="tool-content">
+                    <h3>Certification</h3>
+                    <p>
+                        Explore free courses and certificate
+                        opportunities from learning platforms.
+                    </p>
+                    <span class="tool-link">Explore Certificates →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
